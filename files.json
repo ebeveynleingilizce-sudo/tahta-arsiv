@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:25:52.862526+00:00",
+  "generatedAt": "2026-12-16T07:26:57.432283+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -82,6 +82,14 @@
       "label": "8. Sınıf",
       "files": [
         {
+          "name": "8. Sınıf İngilizce_ Telefonda Konuşma.png",
+          "path": "dosyalar/8-sinif/8. Sınıf İngilizce_ Telefonda Konuşma.png",
+          "folder": "",
+          "ext": ".png",
+          "size": 2018592,
+          "modifiedAt": "2026-12-16T07:25:42.350756+00:00"
+        },
+        {
           "name": "on_the_phone.html",
           "path": "dosyalar/8-sinif/on_the_phone.html",
           "folder": "",
@@ -163,7 +171,7 @@
           "folder": "",
           "ext": ".pdf",
           "size": 98131,
-          "modifiedAt": "2026-12-16T06:59:51.713748+00:00"
+          "modifiedAt": "2026-12-16T10:25:52+03:00"
         },
         {
           "name": "10_sinif_TYMM_sinav_hazirlik.pdf",
