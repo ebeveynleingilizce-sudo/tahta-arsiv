@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:27:12.779970+00:00",
+  "generatedAt": "2026-12-16T07:27:31.286292+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -88,6 +88,14 @@
           "ext": ".png",
           "size": 2018592,
           "modifiedAt": "2026-12-16T10:26:57+03:00"
+        },
+        {
+          "name": "8.Telefonda İngilizce-Türkçe Konuşma Çalışması.png",
+          "path": "dosyalar/8-sinif/8.Telefonda İngilizce-Türkçe Konuşma Çalışması.png",
+          "folder": "",
+          "ext": ".png",
+          "size": 2038792,
+          "modifiedAt": "2026-12-16T07:27:14.121320+00:00"
         },
         {
           "name": "on_the_phone.html",
