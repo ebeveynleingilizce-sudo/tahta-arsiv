@@ -153,7 +153,12 @@ def main() -> None:
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", f"Indirilenlerden {len(to_copy)} materyal eklendi"], cwd=ROOT, check=True)
-        subprocess.run(["git", "pull", "--rebase"], cwd=ROOT, check=True)
+        pull = subprocess.run(["git", "pull", "--rebase", "-X", "theirs"], cwd=ROOT)
+        if pull.returncode != 0:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_index.py")], cwd=ROOT, check=True)
+            subprocess.run(["git", "add", "files.json"], cwd=ROOT, check=True)
+            env = {**os.environ, "GIT_EDITOR": "true"}
+            subprocess.run(["git", "rebase", "--continue"], cwd=ROOT, env=env, check=True)
         subprocess.run(["git", "push"], cwd=ROOT, check=True)
         print(f"\n[BASARILI] {len(to_copy)} dosya GitHub'a yüklendi!")
         print("15-30 saniye içinde akıllı tahtada 'Yenile' butonuna basabilirsiniz.")

@@ -7,7 +7,7 @@ echo   Ingilizce AIHL - GitHub Yukleyici
 echo ==========================================
 echo.
 
-git pull --rebase --autostash
+git pull --rebase -X theirs --autostash
 if %errorlevel% neq 0 (
     echo [HATA] GitHub'dan guncelleme alinamadi!
     pause
@@ -33,7 +33,7 @@ if %errorlevel%==0 (
 
 for /f "tokens=1-3 delims=." %%a in ("%date%") do set TARIH=%%a.%%b.%%c
 git commit -m "Materyal guncellemesi (%TARIH%)"
-git pull --rebase
+git pull --rebase -X theirs
 if %errorlevel% neq 0 (
     echo [HATA] GitHub ile senkronizasyon basarisiz!
     pause
