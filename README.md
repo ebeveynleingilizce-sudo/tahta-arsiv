@@ -1,4 +1,4 @@
-# Akıllı Tahta Arşivi (6–12. Sınıf PWA)
+# İngilizce AİHL (6–12. Sınıf PWA)
 
 Akıllı tahtada PWA (uygulama) olarak kurulabilen, PC'den GitHub'a yüklenen ders materyallerini sınıf klasörlerine göre otomatik listeleyen web uygulaması.
 

@@ -3,7 +3,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo ==========================================
-echo   Akilli Tahta Arsivi - GitHub Yukleyici
+echo   Ingilizce AIHL - GitHub Yukleyici
 echo ==========================================
 echo.
 
