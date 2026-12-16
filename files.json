@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:31:51.269091+00:00",
+  "generatedAt": "2026-12-16T10:26:47.602707+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -74,6 +74,62 @@
           "ext": ".jpg",
           "size": 266111,
           "modifiedAt": "2026-12-16T09:46:54+03:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa46.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa46.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 295777,
+          "modifiedAt": "2026-12-16T10:25:32.941135+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa47.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa47.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 425788,
+          "modifiedAt": "2026-12-16T10:25:40.763005+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa48.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa48.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 303160,
+          "modifiedAt": "2026-12-16T10:25:45.840766+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa49.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa49.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 549253,
+          "modifiedAt": "2026-12-16T10:25:51.055351+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa50.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa50.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 347853,
+          "modifiedAt": "2026-12-16T10:25:58.648513+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa51.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa51.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 341054,
+          "modifiedAt": "2026-12-16T10:26:05.244505+00:00"
+        },
+        {
+          "name": "7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa52.jpg",
+          "path": "dosyalar/7-sinif/7-sinif-bilim-ve-kultur-yayinlari-ingilizce-ders-kitabi-sayfa52.jpg",
+          "folder": "",
+          "ext": ".jpg",
+          "size": 358332,
+          "modifiedAt": "2026-12-16T10:26:10.665745+00:00"
         }
       ]
     },

@@ -7,6 +7,7 @@ echo   Ingilizce AIHL - GitHub Yukleyici
 echo ==========================================
 echo.
 
+echo [1/4] GitHub ile senkronize ediliyor...
 git pull --rebase -X theirs --autostash
 if %errorlevel% neq 0 (
     echo [HATA] GitHub'dan guncelleme alinamadi!
@@ -14,6 +15,7 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
+echo [2/4] Dosya listesi hazirlaniyor...
 where python >nul 2>nul
 if %errorlevel%==0 (
     python scripts\generate_index.py
@@ -23,6 +25,7 @@ if %errorlevel%==0 (
     )
 )
 
+echo [3/4] Degisiklikler kontrol ediliyor...
 git add .
 git diff --cached --quiet
 if %errorlevel%==0 (
@@ -33,18 +36,23 @@ if %errorlevel%==0 (
 
 for /f "tokens=1-3 delims=." %%a in ("%date%") do set TARIH=%%a.%%b.%%c
 git commit -m "Materyal guncellemesi (%TARIH%)"
-git pull --rebase -X theirs
-if %errorlevel% neq 0 (
-    echo [HATA] GitHub ile senkronizasyon basarisiz!
-    pause
-    exit /b 1
-)
-git push
 
+echo [4/4] GitHub'a gonderiliyor...
+git push
 if %errorlevel% neq 0 (
-    echo [HATA] GitHub'a gonderilemedi!
-    pause
-    exit /b 1
+    echo [BILGI] Uzak depo guncellenmis, yeniden esitleniyor...
+    git pull --rebase -X theirs
+    if %errorlevel% neq 0 (
+        echo [HATA] GitHub ile senkronizasyon basarisiz!
+        pause
+        exit /b 1
+    )
+    git push
+    if %errorlevel% neq 0 (
+        echo [HATA] GitHub'a gonderilemedi!
+        pause
+        exit /b 1
+    )
 )
 
 echo.

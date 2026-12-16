@@ -19,22 +19,45 @@ GRADES = [
 ]
 
 
-def get_git_mtime(rel_path: str) -> str | None:
+def get_all_git_mtimes() -> dict[str, str]:
+    mtimes: dict[str, str] = {}
     try:
         res = subprocess.run(
-            ["git", "log", "-1", "--format=%cI", "--", rel_path],
+            [
+                "git",
+                "-c",
+                "core.quotePath=false",
+                "log",
+                "--name-only",
+                "--format=COMMIT:%cI",
+                "--",
+                "dosyalar",
+            ],
             cwd=ROOT,
             capture_output=True,
             text=True,
-            timeout=5,
+            encoding="utf-8",
+            errors="replace",
+            timeout=15,
         )
-        out = res.stdout.strip()
-        return out if out else None
+        if res.returncode != 0:
+            return mtimes
+
+        current_date: str | None = None
+        for line in res.stdout.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("COMMIT:"):
+                current_date = line[len("COMMIT:") :]
+            elif current_date and line not in mtimes:
+                mtimes[line] = current_date
     except Exception:
-        return None
+        pass
+    return mtimes
 
 
-def scan_grade(grade_id: str) -> list[dict]:
+def scan_grade(grade_id: str, git_mtimes: dict[str, str]) -> list[dict]:
     grade_dir = DOSYALAR_DIR / grade_id
     if not grade_dir.exists():
         return []
@@ -50,10 +73,10 @@ def scan_grade(grade_id: str) -> list[dict]:
             rel_from_grade = full_path.relative_to(grade_dir).parent.as_posix()
             folder = "" if rel_from_grade == "." else rel_from_grade
 
-            mtime = get_git_mtime(rel_from_root)
+            stat = full_path.stat()
+            mtime = git_mtimes.get(rel_from_root)
             if not mtime:
-                ts = full_path.stat().st_mtime
-                mtime = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+                mtime = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat()
 
             files.append(
                 {
@@ -61,7 +84,7 @@ def scan_grade(grade_id: str) -> list[dict]:
                     "path": rel_from_root,
                     "folder": folder,
                     "ext": full_path.suffix.lower(),
-                    "size": full_path.stat().st_size,
+                    "size": stat.st_size,
                     "modifiedAt": mtime,
                 }
             )
@@ -69,15 +92,27 @@ def scan_grade(grade_id: str) -> list[dict]:
 
 
 def main() -> None:
+    git_mtimes = get_all_git_mtimes()
     grades_data = []
     for grade_id, label in GRADES:
         grades_data.append(
             {
                 "id": grade_id,
                 "label": label,
-                "files": scan_grade(grade_id),
+                "files": scan_grade(grade_id, git_mtimes),
             }
         )
+
+    total = sum(len(g["files"]) for g in grades_data)
+
+    if OUTPUT_FILE.exists():
+        try:
+            existing = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+            if existing.get("grades") == grades_data:
+                print(f"files.json zaten guncel ({total} dosya).")
+                return
+        except Exception:
+            pass
 
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
@@ -88,7 +123,6 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    total = sum(len(g["files"]) for g in grades_data)
     print(f"files.json guncellendi ({total} dosya).")
 
 
