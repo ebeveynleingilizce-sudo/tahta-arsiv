@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6. Sınıf İngilizce Ders Kitabı — Sayfa 59 (Cevaplı &amp; Türkçe Anlamlı)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    color: #1f2937;
+    padding: 20px;
+    line-height: 1.38;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 12mm 14mm 10mm 14mm;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tr {
+    display: block;
+    font-size: 10.5px;
+    color: #4b5563;
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .tr-ans {
+    display: block;
+    font-size: 10.5px;
+    color: #991b1b;
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .section {
+    margin-bottom: 9px;
+  }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+  .q-num {
+    background: #c81e2b;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    min-width: 19px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .q-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .eg-badge {
+    display: inline-block;
+    background: #4b83a6;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-bottom: 4px;
+  }
+  .bubbles-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 6px 24px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #93c5fd;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .avatar.girl { border-color: #f472b6; background: #fdf2f8; }
+  .avatar.boy { border-color: #60a5fa; background: #eff6ff; }
+  .bubble-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bubble {
+    border: 1.5px solid #93c5fd;
+    border-radius: 16px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    background: #fff;
+    max-width: 82%;
+  }
+  .bubble.left {
+    border-color: #f9a8d4;
+    align-self: flex-start;
+  }
+  .bubble.right {
+    border-color: #93c5fd;
+    align-self: flex-end;
+  }
+  .answer-box {
+    margin-left: 24px;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-left: 3px solid #dc2626;
+    background: #fef2f2;
+    border-radius: 0 4px 4px 0;
+  }
+  .answer-box .line {
+    margin-bottom: 3px;
+  }
+  .answer-box .line:last-child {
+    margin-bottom: 0;
+  }
+  .order-box {
+    margin-left: 24px;
+    background: #fef9c3;
+    border: 1.5px solid #fde047;
+    border-radius: 10px;
+    padding: 7px 12px;
+    max-width: 85%;
+  }
+  .order-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .order-item:last-child {
+    margin-bottom: 0;
+  }
+  .order-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid #2563eb;
+    border-radius: 4px;
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 12px;
+    background: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ready-banner {
+    display: flex;
+    align-items: stretch;
+    margin: 10px 0 8px 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+  }
+  .ready-left {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-right: 2px solid #cbd5e1;
+  }
+  .ready-pill {
+    background: #1e40af;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-style: italic;
+  }
+  .ready-pill.red {
+    background: #b91c1c;
+  }
+  .ready-right {
+    flex: 1;
+    background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4px 10px;
+  }
+  .ready-tabs {
+    font-size: 8.5px;
+    opacity: 0.9;
+    letter-spacing: 0.2px;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+  }
+  .ready-sub {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .pron-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+    align-items: start;
+    margin-left: 24px;
+  }
+  .utterance {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .arrow-fall {
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .arrow-rise {
+    color: #2563eb;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .keep-in-mind {
+    background: #fce7f3;
+    border: 1.5px solid #f472b6;
+    border-radius: 14px;
+    padding: 8px 12px;
+    position: relative;
+    font-size: 11.5px;
+    text-align: center;
+  }
+  .kim-badge {
+    display: inline-block;
+    background: #db2777;
+    color: #fff;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+  }
+  .kim-item {
+    margin-bottom: 5px;
+  }
+  .kim-item:last-child {
+    margin-bottom: 0;
+  }
+  .dialogue-box {
+    margin-left: 24px;
+    font-size: 12px;
+  }
+  .d-row {
+    margin-bottom: 4px;
+  }
+  .d-name {
+    font-weight: 700;
+    display: inline-block;
+    min-width: 48px;
+  }
+  .footer {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; margin: 0; width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <!-- SECTION 5 -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">5</span>
+        <div class="q-title">
+          Look at the pictures on pages 56-57 and talk about them in pairs.
+          <span class="tr">(56-57. sayfalardaki resimlere bakın ve ikili gruplar hâlinde onlar hakkında konuşun.)</span>
+        </div>
+      </div>
+
+      <div class="bubbles-row">
+        <div class="avatar girl" title="Kız öğrenci">👧🏻</div>
+        <div class="bubble-col">
+          <div style="margin-bottom:2px;"><span class="eg-badge">e.g.</span></div>
+          <div class="bubble left">
+            Do you have similar activities in your personal life?
+            <span class="tr">(Kişisel hayatında benzer aktivitelerin var mı?)</span>
+          </div>
+          <div class="bubble right">
+            Yes, I like doing sports. I usually do sports with my friends.
+            <span class="tr">(Evet, spor yapmayı severim. Genellikle arkadaşlarımla spor yaparım.)</span>
+          </div>
+        </div>
+        <div class="avatar boy" title="Erkek öğrenci">👦🏻</div>
+      </div>
+
+      <div class="answer-box">
+        <div class="line">
+          A: Do you have similar activities in your personal life?
+          <span class="tr-ans">(A: Kişisel hayatında benzer aktivitelerin var mı?)</span>
+        </div>
+        <div class="line">
+          B: Yes, I do. I usually ride my bike and play football with my friends.
+          <span class="tr-ans">(B: Evet, var. Genellikle arkadaşlarımla bisiklet sürerim ve futbol oynarım.)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">6</span>
+        <div class="q-title">
+          Watch the digital story again and put the events in the correct order.
+          <span class="tr">(Dijital hikâyeyi tekrar izleyin ve olayları doğru sıraya koyun.)</span>
+        </div>
+      </div>
+
+      <div class="order-box">
+        <div class="order-item">
+          <span class="order-num">3</span>
+          <div>
+            <strong>a.</strong> Aysel’s mum lends some money to İnci.
+            <span class="tr">(Aysel’in annesi İnci’ye biraz borç para verir.)</span>
+          </div>
+        </div>
+        <div class="order-item">
+          <span class="order-num">5</span>
+          <div>
+            <strong>b.</strong> İnci and Aysel decide to study in the library.
+            <span class="tr">(İnci ve Aysel kütüphanede ders çalışmaya karar verirler.)</span>
+          </div>
+        </div>
+        <div class="order-item">
+          <span class="order-num">2</span>
+          <div>
+            <strong>c.</strong> Aysel and İnci see some nice jewellery in a shop.
+            <span class="tr">(Aysel ve İnci bir dükkânda güzel takılar görürler.)</span>
+          </div>
+        </div>
+        <div class="order-item">
+          <span class="order-num">4</span>
+          <div>
+            <strong>d.</strong> İnci thinks Aysel is more organised than her.
+            <span class="tr">(İnci, Aysel’in kendisinden daha düzenli olduğunu düşünür.)</span>
+          </div>
+        </div>
+        <div class="order-item">
+          <span class="order-num">1</span>
+          <div>
+            <strong>e.</strong> İnci likes Aysel’s style.
+            <span class="tr">(İnci, Aysel’in tarzını beğenir.)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">7</span>
+        <div class="q-title">
+          Work in groups of 4 or 5. Write four short questions about the pictures on pages 56-57. Then exchange your questions with another group and answer each other’s questions. Give positive feedback.
+          <span class="tr">(4 veya 5 kişilik gruplarla çalışın. 56-57. sayfalardaki resimlerle ilgili dört kısa soru yazın. Sonra sorularınızı başka bir grupla değiştirin ve birbirinizin sorularını cevaplayın. Olumlu geri bildirim verin.)</span>
+        </div>
+      </div>
+
+      <div class="bubbles-row">
+        <div class="avatar girl" title="Kız öğrenci">👧🏻</div>
+        <div class="bubble-col">
+          <div style="margin-bottom:2px;"><span class="eg-badge">e.g.</span></div>
+          <div class="bubble left">
+            Where is the boy riding his bike in picture 2?
+            <span class="tr">(2. resimde çocuk nerede bisiklet sürüyor?)</span>
+          </div>
+          <div class="bubble right">
+            He is riding his bike in the park.
+            <span class="tr">(Parkta bisiklet sürüyor.)</span>
+          </div>
+        </div>
+        <div class="avatar boy" title="Erkek öğrenci">👦🏻</div>
+      </div>
+
+      <div class="answer-box">
+        <div class="line">
+          1. Where is the boy riding his bike? – He is riding his bike in the park.
+          <span class="tr-ans">(1. Çocuk nerede bisiklet sürüyor? – Parkta bisiklet sürüyor.)</span>
+        </div>
+        <div class="line">
+          2. What is the girl doing? – She is reading a book.
+          <span class="tr-ans">(2. Kız ne yapıyor? – Kitap okuyor.)</span>
+        </div>
+        <div class="line">
+          3. Who is studying in the library? – Aysel and İnci are studying in the library.
+          <span class="tr-ans">(3. Kütüphanede kim ders çalışıyor? – Aysel ve İnci kütüphanede ders çalışıyor.)</span>
+        </div>
+        <div class="line">
+          4. What does İnci like? – She likes Aysel’s style.
+          <span class="tr-ans">(4. İnci neyi beğeniyor? – Aysel’in tarzını beğeniyor.)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- READY TO SAY BANNER -->
+    <div class="ready-banner">
+      <div class="ready-left">
+        <span class="ready-pill">Ready</span>
+        <span class="ready-pill red">to Say</span>
+      </div>
+      <div class="ready-right">
+        <div class="ready-tabs">Listening/Watching | <strong>Pronunciation</strong> | Vocabulary | Speaking | Grammaring | Reading | Writing</div>
+        <div class="ready-sub">Pronunciation <span style="font-weight:400; font-size:10px; opacity:0.9;">(Telaffuz)</span></div>
+      </div>
+    </div>
+
+    <!-- PRONUNCIATION SECTION 1 & KEEP IN MIND -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">1</span>
+        <div class="q-title">
+          🔊 Listen to the utterances from the digital story and notice the rises and falls. Then practise saying them in pairs. <span style="font-weight:400; font-size:11px; color:#4b5563;">[Track 3.1]</span>
+          <span class="tr">(Dijital hikâyedeki ifadeleri dinleyin ve ses tonundaki yükseliş ile düşüşlere dikkat edin. Sonra ikili olarak söyleme pratiği yapın.)</span>
+        </div>
+      </div>
+
+      <div class="pron-grid">
+        <div>
+          <div class="utterance">
+            <strong>a.</strong> It is a beautiful day, isn’t it? <span class="arrow-fall" title="Düşen tonlama">↘</span>
+            <span class="tr">(Güzel bir gün, değil mi?)</span>
+          </div>
+          <div class="utterance">
+            <strong>b.</strong> Does your mother wear jewellery? <span class="arrow-rise" title="Yükselen tonlama">↗</span>
+            <span class="tr">(Annen takı takar mı?)</span>
+          </div>
+          <div class="utterance">
+            <strong>c.</strong> <span class="arrow-fall" title="Düşen tonlama">↘</span> What is it?
+            <span class="tr">(O nedir?)</span>
+          </div>
+        </div>
+
+        <div class="keep-in-mind">
+          <div class="kim-badge">Keep in Mind! <span style="font-weight:400;">(Aklında Tut!)</span></div>
+          <div class="kim-item">
+            They are late, aren’t they? <span class="arrow-fall">↘</span><br>
+            <strong>(Seeking agreement)</strong>
+            <span class="tr">(Geç kaldılar, değil mi? — Onay/katılım arama)</span>
+          </div>
+          <div class="kim-item">
+            Do you walk to school? <span class="arrow-rise">↗</span><br>
+            <strong>(Asking for information)</strong>
+            <span class="tr">(Okula yürüyerek mi gidersin? — Bilgi sorma)</span>
+          </div>
+          <div class="kim-item">
+            <span class="arrow-fall">↘</span> Where is the library?<br>
+            <strong>(Asking for specific information)</strong>
+            <span class="tr">(Kütüphane nerede? — Belirli bir bilgi sorma)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRONUNCIATION SECTION 2 -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">2</span>
+        <div class="q-title">
+          🔊 Listen to the dialogue and draw rises and falls for the questions. Then read the dialogue in pairs. <span style="font-weight:400; font-size:11px; color:#4b5563;">[Track 3.2]</span>
+          <span class="tr">(Diyaloğu dinleyin ve sorular için yükseliş ve düşüş oklarını çizin. Sonra diyaloğu ikili olarak okuyun.)</span>
+        </div>
+      </div>
+
+      <div class="dialogue-box">
+        <div class="d-row">
+          <span class="d-name">Sezin :</span> Your brother is the tallest <span class="arrow-fall">↘</span> boy in your family, isn’t he? <span class="arrow-rise">↗</span>
+          <span class="tr">(Sezin: Erkek kardeşin ailendeki en uzun erkek çocuk, değil mi?)</span>
+        </div>
+        <div class="d-row">
+          <span class="d-name">Ömer :</span> Yes, he is. Are you taller than your brother? <span class="arrow-rise">↗</span>
+          <span class="tr">(Ömer: Evet, öyle. Sen erkek kardeşinden daha uzun musun?)</span>
+        </div>
+        <div class="d-row">
+          <span class="d-name">Sezin :</span> No, I’m not. He is taller than me.
+          <span class="tr">(Sezin: Hayır, değilim. O benden daha uzun.)</span>
+        </div>
+        <div class="d-row">
+          <span class="d-name">Ömer :</span> Who is the tallest person in your family? <span class="arrow-fall">↘</span>
+          <span class="tr">(Ömer: Ailendeki en uzun kişi kim?)</span>
+        </div>
+        <div class="d-row">
+          <span class="d-name">Sezin :</span> It is my father.
+          <span class="tr">(Sezin: Babam.)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRONUNCIATION SECTION 3 -->
+    <div class="section">
+      <div class="q-header">
+        <span class="q-num">3</span>
+        <div class="q-title">
+          Work in pairs and make similar dialogues about your classmates using the words you know.
+          <span class="tr">(İkili gruplar hâlinde çalışın ve bildiğiniz kelimeleri kullanarak sınıf arkadaşlarınız hakkında benzer diyaloglar kurun.)</span>
+        </div>
+      </div>
+
+      <div class="answer-box">
+        <div class="line">
+          Mert : Is Ece taller than Elif?
+          <span class="tr-ans">(Mert: Ece, Elif’ten daha uzun mu?)</span>
+        </div>
+        <div class="line">
+          Zeynep : Yes, she is.
+          <span class="tr-ans">(Zeynep: Evet, öyle.)</span>
+        </div>
+        <div class="line">
+          Mert : Who is the tallest girl in your class?
+          <span class="tr-ans">(Mert: Sınıfınızdaki en uzun kız kim?)</span>
+        </div>
+        <div class="line">
+          Zeynep : It is Ece.
+          <span class="tr-ans">(Zeynep: Ece.)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    THEME 3 • Personal Life &nbsp;|&nbsp; 59
+  </div>
+</div>
+</body>
+</html>

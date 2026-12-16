@@ -16,13 +16,6 @@ if %errorlevel%==0 (
     )
 )
 
-git pull --rebase
-if %errorlevel% neq 0 (
-    echo [HATA] GitHub ile senkronizasyon basarisiz!
-    pause
-    exit /b 1
-)
-
 git add .
 git diff --cached --quiet
 if %errorlevel%==0 (
@@ -33,6 +26,12 @@ if %errorlevel%==0 (
 
 for /f "tokens=1-3 delims=." %%a in ("%date%") do set TARIH=%%a.%%b.%%c
 git commit -m "Materyal guncellemesi (%TARIH%)"
+git pull --rebase
+if %errorlevel% neq 0 (
+    echo [HATA] GitHub ile senkronizasyon basarisiz!
+    pause
+    exit /b 1
+)
 git push
 
 if %errorlevel% neq 0 (

@@ -1,1 +1,3 @@
 scripts/.ignored_downloads.json
+__pycache__/
+scripts/__pycache__/
