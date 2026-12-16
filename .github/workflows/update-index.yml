@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet files.json; then
+          if ! git diff -I'"generatedAt"' --quiet files.json; then
             git add files.json
             git commit -m "chore: files.json otomatik guncellendi [skip ci]"
             git push

@@ -144,6 +144,9 @@ def main() -> None:
         shutil.copy2(f, dest_dir / f.name)
         print(f"  + {grade}/{f.name}")
 
+    # Pull latest before generating index to avoid files.json conflicts
+    subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, check=True)
+
     # Generate index & push
     subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_index.py")], cwd=ROOT, check=True)
     subprocess.run(["git", "add", "."], cwd=ROOT, check=True)

@@ -7,6 +7,13 @@ echo   Ingilizce AIHL - GitHub Yukleyici
 echo ==========================================
 echo.
 
+git pull --rebase --autostash
+if %errorlevel% neq 0 (
+    echo [HATA] GitHub'dan guncelleme alinamadi!
+    pause
+    exit /b 1
+)
+
 where python >nul 2>nul
 if %errorlevel%==0 (
     python scripts\generate_index.py
