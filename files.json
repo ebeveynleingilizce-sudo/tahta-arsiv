@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:47:15.043163+00:00",
+  "generatedAt": "2026-12-16T07:25:52.862526+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -157,6 +157,14 @@
       "id": "10-sinif",
       "label": "10. Sınıf",
       "files": [
+        {
+          "name": "10_sinif_TYMM_kapsamli_ders_notlari.pdf",
+          "path": "dosyalar/10-sinif/10_sinif_TYMM_kapsamli_ders_notlari.pdf",
+          "folder": "",
+          "ext": ".pdf",
+          "size": 98131,
+          "modifiedAt": "2026-12-16T06:59:51.713748+00:00"
+        },
         {
           "name": "10_sinif_TYMM_sinav_hazirlik.pdf",
           "path": "dosyalar/10-sinif/10_sinif_TYMM_sinav_hazirlik.pdf",
