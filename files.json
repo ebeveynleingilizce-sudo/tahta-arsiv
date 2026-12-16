@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:27:56.916127+00:00",
+  "generatedAt": "2026-12-16T07:34:45.214682+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -96,6 +96,14 @@
           "ext": ".png",
           "size": 2038792,
           "modifiedAt": "2026-12-16T10:27:31+03:00"
+        },
+        {
+          "name": "8.sınıf sayfa 71.png",
+          "path": "dosyalar/8-sinif/8.sınıf sayfa 71.png",
+          "folder": "",
+          "ext": ".png",
+          "size": 1945337,
+          "modifiedAt": "2026-12-16T07:33:38.834222+00:00"
         },
         {
           "name": "on_the_phone.html",
