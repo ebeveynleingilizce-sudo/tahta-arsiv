@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-16T06:35:30.614464+00:00",
+  "grades": [
+    {
+      "id": "6-sinif",
+      "label": "6. Sınıf",
+      "files": []
+    },
+    {
+      "id": "7-sinif",
+      "label": "7. Sınıf",
+      "files": []
+    },
+    {
+      "id": "8-sinif",
+      "label": "8. Sınıf",
+      "files": []
+    },
+    {
+      "id": "9-sinif",
+      "label": "9. Sınıf",
+      "files": []
+    },
+    {
+      "id": "10-sinif",
+      "label": "10. Sınıf",
+      "files": []
+    },
+    {
+      "id": "11-sinif",
+      "label": "11. Sınıf",
+      "files": []
+    },
+    {
+      "id": "12-sinif",
+      "label": "12. Sınıf",
+      "files": []
+    }
+  ]
+}

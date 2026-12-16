@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Akıllı Tahta Arşivi (6–12. Sınıf)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="homeBtn" class="brand-btn" type="button" title="Ana Sayfa">
+        <span class="brand-icon" aria-hidden="true">📺</span>
+        <span class="brand-text">Tahta Arşivi</span>
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Dosya veya klasör ara..."
+        autocomplete="off"
+        aria-label="Dosya ara"
+      />
+    </div>
+
+    <div class="topbar-actions">
+      <button id="installBtn" class="btn btn-primary hidden" type="button">
+        📲 Tahtaya Yükle
+      </button>
+      <button id="refreshBtn" class="btn btn-ghost" type="button" title="Listeyi Yenile">
+        🔄 Yenile
+      </button>
+      <button id="themeBtn" class="btn btn-ghost" type="button" title="Tema Değiştir">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumb" class="breadcrumb hidden" aria-label="Konum"></nav>
+
+    <section id="homeView">
+      <div class="section-head">
+        <h1>Sınıflar</h1>
+        <span id="lastUpdated" class="muted"></span>
+      </div>
+      <div id="gradeGrid" class="grade-grid"></div>
+
+      <div id="recentSection" class="recent-section hidden">
+        <div class="section-head">
+          <h2>Son Eklenenler</h2>
+        </div>
+        <div id="recentList" class="file-grid"></div>
+      </div>
+    </section>
+
+    <section id="folderView" class="hidden">
+      <div class="section-head">
+        <div class="folder-title-wrap">
+          <button id="backBtn" class="btn btn-ghost" type="button">⬅️ Geri</button>
+          <h1 id="folderTitle">Klasör</h1>
+        </div>
+        <span id="itemCount" class="muted"></span>
+      </div>
+
+      <div id="subfolderList" class="subfolder-grid"></div>
+      <div id="fileList" class="file-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">📂</div>
+        <p>Bu klasörde henüz dosya yok.</p>
+        <p class="muted">PC'den ilgili sınıf klasörüne dosya atıp GitHub'a yüklediğinde burada otomatik görünür.</p>
+      </div>
+    </section>
+
+    <section id="searchView" class="hidden">
+      <div class="section-head">
+        <h1>Arama Sonuçları</h1>
+        <span id="searchCount" class="muted"></span>
+      </div>
+      <div id="searchResults" class="file-grid"></div>
+      <div id="searchEmpty" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <p>Aramanla eşleşen dosya bulunamadı.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modalIcon">📄</span>
+          <h2 id="modalTitle">Dosya Önizleme</h2>
+        </div>
+        <div class="modal-actions">
+          <button id="modalFullscreenBtn" class="btn btn-ghost" type="button">⛶ Tam Ekran</button>
+          <a id="modalOpenNewBtn" class="btn btn-ghost" href="#" target="_blank" rel="noopener">↗ Yeni Sekme</a>
+          <a id="modalDownloadBtn" class="btn btn-primary" href="#" download>⬇ İndir</a>
+          <button id="modalCloseBtn" class="btn btn-danger" type="button">✕ Kapat</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: Dosya Listesini Güncelle
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "dosyalar/**"
+      - "scripts/generate_index.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repoyu çek
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: files.json oluştur
+        run: python scripts/generate_index.py
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet files.json; then
+            git add files.json
+            git commit -m "chore: files.json otomatik guncellendi [skip ci]"
+            git push
+          else
+            echo "Degisiklik yok."
+          fi
