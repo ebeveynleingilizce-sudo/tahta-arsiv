@@ -15,12 +15,14 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-echo [2/4] Dosya listesi hazirlaniyor...
+echo [2/4] Gorseller ve dosya listesi hazirlaniyor...
 where python >nul 2>nul
 if %errorlevel%==0 (
+    python scripts\optimize_images.py --new
     python scripts\generate_index.py
 ) else (
     if exist "C:\Python314\python.exe" (
+        "C:\Python314\python.exe" scripts\optimize_images.py --new
         "C:\Python314\python.exe" scripts\generate_index.py
     )
 )

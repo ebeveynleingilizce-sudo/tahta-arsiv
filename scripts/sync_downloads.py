@@ -6,6 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from optimize_images import optimize_image
+except ImportError:
+    optimize_image = None
+
 ROOT = Path(__file__).resolve().parent.parent
 DOSYALAR_DIR = ROOT / "dosyalar"
 DOWNLOADS_DIR = Path(os.path.expanduser("~")) / "Downloads"
@@ -51,6 +56,8 @@ def get_existing_filenames() -> set[str]:
         for p in DOSYALAR_DIR.rglob("*"):
             if p.is_file() and not p.name.startswith("."):
                 existing.add(p.name.lower())
+                if p.suffix.lower() == ".webp":
+                    existing.add(p.with_suffix(".png").name.lower())
     return existing
 
 
@@ -141,8 +148,16 @@ def main() -> None:
     for f, grade in to_copy:
         dest_dir = DOSYALAR_DIR / grade
         dest_dir.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(f, dest_dir / f.name)
-        print(f"  + {grade}/{f.name}")
+        dest = dest_dir / f.name
+        shutil.copy2(f, dest)
+        before = dest.stat().st_size
+        if optimize_image is not None:
+            dest = optimize_image(dest)
+        after = dest.stat().st_size
+        if after < before:
+            print(f"  + {grade}/{dest.name} (sıkıştırıldı: {before // 1024} KB -> {after // 1024} KB)")
+        else:
+            print(f"  + {grade}/{dest.name}")
 
     # Pull latest before generating index to avoid files.json conflicts
     subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, check=True)
@@ -153,13 +168,15 @@ def main() -> None:
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
     if diff.returncode != 0:
         subprocess.run(["git", "commit", "-m", f"Indirilenlerden {len(to_copy)} materyal eklendi"], cwd=ROOT, check=True)
-        pull = subprocess.run(["git", "pull", "--rebase", "-X", "theirs"], cwd=ROOT)
-        if pull.returncode != 0:
-            subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_index.py")], cwd=ROOT, check=True)
-            subprocess.run(["git", "add", "files.json"], cwd=ROOT, check=True)
-            env = {**os.environ, "GIT_EDITOR": "true"}
-            subprocess.run(["git", "rebase", "--continue"], cwd=ROOT, env=env, check=True)
-        subprocess.run(["git", "push"], cwd=ROOT, check=True)
+        push = subprocess.run(["git", "push"], cwd=ROOT)
+        if push.returncode != 0:
+            pull = subprocess.run(["git", "pull", "--rebase", "-X", "theirs"], cwd=ROOT)
+            if pull.returncode != 0:
+                subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_index.py")], cwd=ROOT, check=True)
+                subprocess.run(["git", "add", "files.json"], cwd=ROOT, check=True)
+                env = {**os.environ, "GIT_EDITOR": "true"}
+                subprocess.run(["git", "rebase", "--continue"], cwd=ROOT, env=env, check=True)
+            subprocess.run(["git", "push"], cwd=ROOT, check=True)
         print(f"\n[BASARILI] {len(to_copy)} dosya GitHub'a yüklendi!")
         print("15-30 saniye içinde akıllı tahtada 'Yenile' butonuna basabilirsiniz.")
     else:
