@@ -178,7 +178,7 @@ def main() -> None:
                 subprocess.run(["git", "rebase", "--continue"], cwd=ROOT, env=env, check=True)
             subprocess.run(["git", "push"], cwd=ROOT, check=True)
         print(f"\n[BASARILI] {len(to_copy)} dosya GitHub'a yüklendi!")
-        print("15-30 saniye içinde akıllı tahtada 'Yenile' butonuna basabilirsiniz.")
+        print("Anında akıllı tahtada 'Yenile' butonuna basabilirsiniz.")
     else:
         print("\nDeğişiklik bulunamadı.")
 

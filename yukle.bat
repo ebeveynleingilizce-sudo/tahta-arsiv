@@ -59,5 +59,5 @@ if %errorlevel% neq 0 (
 
 echo.
 echo [BASARILI] Dosyalar GitHub'a yuklendi!
-echo 15-30 saniye icinde akilli tahtada "Yenile" butonuna basabilirsiniz.
+echo Aninda akilli tahtada "Yenile" butonuna basabilirsiniz.
 pause

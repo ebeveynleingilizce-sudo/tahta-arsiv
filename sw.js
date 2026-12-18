@@ -1,5 +1,37 @@
-const SHELL_CACHE = 'tahta-arsiv-shell-v2';
+const SHELL_CACHE = 'tahta-arsiv-shell-v3';
 const MATERIAL_CACHE = 'tahta-arsiv-materials-v1';
+const RAW_BASE = 'https://raw.githubusercontent.com/ebeveynleingilizce-sudo/tahta-arsiv/main';
+const MIME_TYPES = {
+  '.pdf': 'application/pdf',
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.m4a': 'audio/mp4',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.doc': 'application/msword',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.xls': 'application/vnd.ms-excel',
+  '.zip': 'application/zip'
+};
+
+function getMimeTypeFromPath(pathname) {
+  const dot = pathname.lastIndexOf('.');
+  if (dot === -1) return 'application/octet-stream';
+  return MIME_TYPES[pathname.slice(dot).toLowerCase()] || 'application/octet-stream';
+}
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -59,18 +91,53 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with network fallback for uploaded materials and icons
-  const targetCache = url.pathname.includes('/dosyalar/') ? MATERIAL_CACHE : SHELL_CACHE;
+  // Cache-first with network fallback (and raw.githubusercontent.com fallback for brand-new pushes)
+  const isMaterial = url.pathname.includes('/dosyalar/');
+  const targetCache = isMaterial ? MATERIAL_CACHE : SHELL_CACHE;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request).then(async (cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((response) => {
+      try {
+        const response = await fetch(event.request);
         if (response.ok && response.status === 200) {
           const copy = response.clone();
           caches.open(targetCache).then((cache) => cache.put(event.request, copy));
+          return response;
+        }
+        if (isMaterial) {
+          const idx = url.pathname.indexOf('/dosyalar/');
+          const relPath = url.pathname.slice(idx);
+          const rawRes = await fetch(`${RAW_BASE}${relPath}?t=${Date.now()}`, { cache: 'no-store' });
+          if (rawRes.ok) {
+            const buf = await rawRes.arrayBuffer();
+            const fixed = new Response(buf, {
+              status: 200,
+              headers: { 'Content-Type': getMimeTypeFromPath(url.pathname) }
+            });
+            const copy = fixed.clone();
+            caches.open(MATERIAL_CACHE).then((cache) => cache.put(event.request, copy));
+            return fixed;
+          }
         }
         return response;
-      });
+      } catch (err) {
+        if (isMaterial) {
+          const idx = url.pathname.indexOf('/dosyalar/');
+          const relPath = url.pathname.slice(idx);
+          const rawRes = await fetch(`${RAW_BASE}${relPath}?t=${Date.now()}`, { cache: 'no-store' });
+          if (rawRes.ok) {
+            const buf = await rawRes.arrayBuffer();
+            const fixed = new Response(buf, {
+              status: 200,
+              headers: { 'Content-Type': getMimeTypeFromPath(url.pathname) }
+            });
+            const copy = fixed.clone();
+            caches.open(MATERIAL_CACHE).then((cache) => cache.put(event.request, copy));
+            return fixed;
+          }
+        }
+        throw err;
+      }
     })
   );
 });

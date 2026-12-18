@@ -88,12 +88,74 @@ function encodePath(relPath) {
   return relPath.split('/').map(encodeURIComponent).join('/');
 }
 
+const RAW_BASE = 'https://raw.githubusercontent.com/ebeveynleingilizce-sudo/tahta-arsiv/main';
+
+const MIME_TYPES = {
+  '.pdf': 'application/pdf',
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.m4a': 'audio/mp4',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.doc': 'application/msword',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.xls': 'application/vnd.ms-excel',
+  '.zip': 'application/zip'
+};
+
+function getMimeType(ext) {
+  return MIME_TYPES[(ext || '').toLowerCase()] || 'application/octet-stream';
+}
+
+async function fetchNewestIndex(forceRefresh) {
+  const ts = Date.now();
+  const localUrl = forceRefresh ? `./files.json?t=${ts}` : './files.json';
+  const localReq = fetch(localUrl, { cache: forceRefresh ? 'no-store' : 'default' })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+
+  if (!navigator.onLine) {
+    const localData = await localReq;
+    if (!localData) throw new Error('files.json yüklenemedi');
+    return localData;
+  }
+
+  const rawReq = fetch(`${RAW_BASE}/files.json?t=${ts}`, { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+
+  const [localData, rawData] = await Promise.all([localReq, rawReq]);
+  if (!localData && !rawData) throw new Error('files.json yüklenemedi');
+  if (!localData) return rawData;
+  if (!rawData) return localData;
+
+  const localTime = Date.parse(localData.generatedAt || 0) || 0;
+  const rawTime = Date.parse(rawData.generatedAt || 0) || 0;
+  return rawTime > localTime ? rawData : localData;
+}
+
 async function loadIndex(forceRefresh = false) {
   try {
-    const url = forceRefresh ? `./files.json?t=${Date.now()}` : './files.json';
-    const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
-    if (!res.ok) throw new Error('files.json yüklenemedi');
-    state.index = await res.json();
+    state.index = await fetchNewestIndex(forceRefresh);
+    if ('caches' in window) {
+      caches.open('tahta-arsiv-shell-v3').then((cache) => {
+        const blob = new Blob([JSON.stringify(state.index)], { type: 'application/json' });
+        cache.put('./files.json', new Response(blob, { status: 200, headers: { 'Content-Type': 'application/json' } }));
+      }).catch(() => {});
+    }
     render();
     if (forceRefresh) showToast('Liste güncellendi');
     syncOfflineCache();
@@ -521,9 +583,20 @@ async function syncOfflineCache() {
       while (cursor < toDownload.length) {
         const item = toDownload[cursor++];
         try {
-          const res = await fetch(item.url, {
+          let res = await fetch(item.url, {
             cache: item.isUpdate ? 'reload' : 'default'
           });
+          if (!res.ok || res.status !== 200) {
+            const rawUrl = `${RAW_BASE}/${encodePath(item.file.path)}?t=${Date.now()}`;
+            const rawRes = await fetch(rawUrl, { cache: 'no-store' });
+            if (rawRes.ok) {
+              const buf = await rawRes.arrayBuffer();
+              res = new Response(buf, {
+                status: 200,
+                headers: { 'Content-Type': getMimeType(item.file.ext) }
+              });
+            }
+          }
           if (res.ok && res.status === 200) {
             await cache.put(item.url, res.clone());
             meta[item.file.path] = item.stamp;
