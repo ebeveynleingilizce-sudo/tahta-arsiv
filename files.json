@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:23:31.696820+00:00",
+  "generatedAt": "2026-12-18T08:34:44.369501+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -210,6 +210,14 @@
           "modifiedAt": "2026-12-16T10:34:45+03:00"
         },
         {
+          "name": "8_sinif_eksik_harf_oyunu.html",
+          "path": "dosyalar/8-sinif/8_sinif_eksik_harf_oyunu.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 5780,
+          "modifiedAt": "2026-12-18T08:34:20.064411+00:00"
+        },
+        {
           "name": "8_sinif_ingilizce_1_2_3_unite_defter_notlari.pdf",
           "path": "dosyalar/8-sinif/8_sinif_ingilizce_1_2_3_unite_defter_notlari.pdf",
           "folder": "",
@@ -234,12 +242,20 @@
           "modifiedAt": "2026-12-18T11:18:30+03:00"
         },
         {
+          "name": "8_sinif_unit_4_5_otomatik_ab_test.html",
+          "path": "dosyalar/8-sinif/8_sinif_unit_4_5_otomatik_ab_test.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 3657,
+          "modifiedAt": "2026-12-18T08:31:25.227071+00:00"
+        },
+        {
           "name": "8_sinif_unit_4_5_pronunciation.html",
           "path": "dosyalar/8-sinif/8_sinif_unit_4_5_pronunciation.html",
           "folder": "",
           "ext": ".html",
           "size": 152498,
-          "modifiedAt": "2026-12-18T08:22:16.013600+00:00"
+          "modifiedAt": "2026-12-18T11:23:31+03:00"
         },
         {
           "name": "8_sinif_unit_4_5_pronunciation_3_saniye.html",
@@ -247,7 +263,7 @@
           "folder": "",
           "ext": ".html",
           "size": 152498,
-          "modifiedAt": "2026-12-18T08:23:25.857872+00:00"
+          "modifiedAt": "2026-12-18T11:23:31+03:00"
         },
         {
           "name": "on_the_phone.html",
