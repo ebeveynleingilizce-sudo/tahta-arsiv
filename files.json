@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:19:59.480474+00:00",
+  "generatedAt": "2026-12-18T08:23:31.696820+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -167,7 +167,7 @@
           "folder": "",
           "ext": ".webp",
           "size": 218734,
-          "modifiedAt": "2026-12-18T08:19:58.173960+00:00"
+          "modifiedAt": "2026-12-18T11:19:59+03:00"
         },
         {
           "name": "8. Sınıf İngilizce_ Telefonda Konuşma.png",
@@ -232,6 +232,22 @@
           "ext": ".webp",
           "size": 175862,
           "modifiedAt": "2026-12-18T11:18:30+03:00"
+        },
+        {
+          "name": "8_sinif_unit_4_5_pronunciation.html",
+          "path": "dosyalar/8-sinif/8_sinif_unit_4_5_pronunciation.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 152498,
+          "modifiedAt": "2026-12-18T08:22:16.013600+00:00"
+        },
+        {
+          "name": "8_sinif_unit_4_5_pronunciation_3_saniye.html",
+          "path": "dosyalar/8-sinif/8_sinif_unit_4_5_pronunciation_3_saniye.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 152498,
+          "modifiedAt": "2026-12-18T08:23:25.857872+00:00"
         },
         {
           "name": "on_the_phone.html",
