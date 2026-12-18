@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:18:42.070983+00:00",
+  "generatedAt": "2026-12-18T08:19:59.480474+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -161,6 +161,14 @@
       "id": "8-sinif",
       "label": "8. Sınıf",
       "files": [
+        {
+          "name": "71-72 8.sınıf.webp",
+          "path": "dosyalar/8-sinif/71-72 8.sınıf.webp",
+          "folder": "",
+          "ext": ".webp",
+          "size": 218734,
+          "modifiedAt": "2026-12-18T08:19:58.173960+00:00"
+        },
         {
           "name": "8. Sınıf İngilizce_ Telefonda Konuşma.png",
           "path": "dosyalar/8-sinif/8. Sınıf İngilizce_ Telefonda Konuşma.png",
