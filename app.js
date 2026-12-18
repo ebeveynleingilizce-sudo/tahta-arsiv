@@ -18,7 +18,6 @@ const state = {
 const els = {
   homeBtn: document.getElementById('homeBtn'),
   searchInput: document.getElementById('searchInput'),
-  offlineSyncBtn: document.getElementById('offlineSyncBtn'),
   installBtn: document.getElementById('installBtn'),
   refreshBtn: document.getElementById('refreshBtn'),
   themeBtn: document.getElementById('themeBtn'),
@@ -158,7 +157,6 @@ async function loadIndex(forceRefresh = false) {
     }
     render();
     if (forceRefresh) showToast('Liste güncellendi');
-    syncOfflineCache();
   } catch (err) {
     console.error(err);
     showToast('Dosya listesi alınamadı');
@@ -499,150 +497,6 @@ els.installBtn.addEventListener('click', async () => {
   await state.deferredPrompt.userChoice;
   state.deferredPrompt = null;
   els.installBtn.classList.add('hidden');
-});
-
-// Offline Pre-caching (Smartboard)
-const MATERIAL_CACHE = 'tahta-arsiv-materials-v1';
-const CACHE_META_KEY = 'tahta-cached-meta-v1';
-let isSyncingOffline = false;
-
-function getCachedMeta() {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE_META_KEY) || '{}');
-  } catch {
-    return {};
-  }
-}
-
-function saveCachedMeta(meta) {
-  try {
-    localStorage.setItem(CACHE_META_KEY, JSON.stringify(meta));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
-async function syncOfflineCache() {
-  if (!state.index || !('caches' in window) || isSyncingOffline) return;
-  isSyncingOffline = true;
-
-  try {
-    const allFiles = state.index.grades.flatMap((g) => g.files);
-    const total = allFiles.length;
-    if (total === 0) {
-      els.offlineSyncBtn.textContent = '✅ Çevrimdışı Hazır';
-      return;
-    }
-
-    const cache = await caches.open(MATERIAL_CACHE);
-    const meta = getCachedMeta();
-    const activeUrls = new Set();
-    const toDownload = [];
-    let cachedCount = 0;
-
-    for (const file of allFiles) {
-      const url = `./${encodePath(file.path)}`;
-      const absUrl = new URL(url, window.location.href).href;
-      activeUrls.add(absUrl);
-
-      const stamp = `${file.size || 0}:${file.modifiedAt || ''}`;
-      const existing = await cache.match(url);
-      if (existing && meta[file.path] === stamp) {
-        cachedCount++;
-      } else {
-        toDownload.push({ file, url, stamp, isUpdate: Boolean(existing) });
-      }
-    }
-
-    // Remove deleted materials from cache
-    const keys = await cache.keys();
-    for (const req of keys) {
-      if (!activeUrls.has(req.url)) {
-        await cache.delete(req);
-      }
-    }
-
-    if (!navigator.onLine) {
-      els.offlineSyncBtn.textContent = `📡 Çevrimdışı (${cachedCount}/${total})`;
-      return;
-    }
-
-    if (toDownload.length === 0) {
-      els.offlineSyncBtn.textContent = `✅ Çevrimdışı Hazır (${total}/${total})`;
-      return;
-    }
-
-    let done = cachedCount;
-    let failed = 0;
-    els.offlineSyncBtn.textContent = `⏳ İndiriliyor (${done}/${total})`;
-
-    const CONCURRENCY = 4;
-    let cursor = 0;
-
-    async function worker() {
-      while (cursor < toDownload.length) {
-        const item = toDownload[cursor++];
-        try {
-          let res = await fetch(item.url, {
-            cache: item.isUpdate ? 'reload' : 'default'
-          });
-          if (!res.ok || res.status !== 200) {
-            const rawUrl = `${RAW_BASE}/${encodePath(item.file.path)}?t=${Date.now()}`;
-            const rawRes = await fetch(rawUrl, { cache: 'no-store' });
-            if (rawRes.ok) {
-              const buf = await rawRes.arrayBuffer();
-              res = new Response(buf, {
-                status: 200,
-                headers: { 'Content-Type': getMimeType(item.file.ext) }
-              });
-            }
-          }
-          if (res.ok && res.status === 200) {
-            await cache.put(item.url, res.clone());
-            meta[item.file.path] = item.stamp;
-            done++;
-          } else {
-            failed++;
-          }
-        } catch {
-          failed++;
-        }
-        els.offlineSyncBtn.textContent = `⏳ İndiriliyor (${done}/${total})`;
-      }
-    }
-
-    await Promise.all(
-      Array.from({ length: Math.min(CONCURRENCY, toDownload.length) }, worker)
-    );
-    saveCachedMeta(meta);
-
-    if (failed === 0) {
-      els.offlineSyncBtn.textContent = `✅ Çevrimdışı Hazır (${done}/${total})`;
-    } else {
-      els.offlineSyncBtn.textContent = `⚠️ Kısmi (${done}/${total})`;
-    }
-  } catch (err) {
-    console.warn('Çevrimdışı önbellek hatası:', err);
-  } finally {
-    isSyncingOffline = false;
-  }
-}
-
-els.offlineSyncBtn.addEventListener('click', () => {
-  if (!navigator.onLine) {
-    showToast('İnternet yok — önbellekteki dosyalar açılabilir');
-    syncOfflineCache();
-    return;
-  }
-  loadIndex(true);
-});
-
-window.addEventListener('online', () => {
-  loadIndex(true);
-});
-
-window.addEventListener('offline', () => {
-  syncOfflineCache();
 });
 
 if ('serviceWorker' in navigator) {
