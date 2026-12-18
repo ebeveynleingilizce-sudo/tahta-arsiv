@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:22:24.076457+00:00",
+  "generatedAt": "2026-12-18T07:32:29.262755+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -246,6 +246,14 @@
           "ext": ".pdf",
           "size": 69780,
           "modifiedAt": "2026-12-18T10:22:06+03:00"
+        },
+        {
+          "name": "9_sinif_unit3_soru_cozum_sunumu.pptx",
+          "path": "dosyalar/9-sinif/9_sinif_unit3_soru_cozum_sunumu.pptx",
+          "folder": "",
+          "ext": ".pptx",
+          "size": 82215,
+          "modifiedAt": "2026-12-18T07:32:19.460316+00:00"
         },
         {
           "name": "9_sinif_unite_3_cevap_anahtari.pdf",
