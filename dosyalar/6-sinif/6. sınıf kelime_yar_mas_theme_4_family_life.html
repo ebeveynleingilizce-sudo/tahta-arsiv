@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kelime Yarışması - Theme 4: Family Life</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito (Çocuklar için yuvarlak, neşeli ve çok okunaklı fontlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Genel Ayarlar ve Arka Plan */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* Kaydırmasız fit-to-screen tasarım */
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+      color: #1e293b;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Yüzen Arka Plan Baloncukları */
+    .bg-bubble {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 0;
+      animation: floatBubble 12s infinite ease-in-out alternate;
+    }
+    @keyframes floatBubble {
+      0% { transform: translateY(0px) translateX(0px) scale(1); }
+      100% { transform: translateY(-28px) translateX(18px) scale(1.08); }
+    }
+
+    /* 3D Baloncuk Buton Stilleri */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(5px);
+    }
+
+    /* Kategori Kartları */
+    .cat-jobs {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      box-shadow: 0 7px 0 #1d4ed8, 0 12px 24px rgba(37, 99, 235, 0.28);
+    }
+    .cat-jobs:active { box-shadow: 0 2px 0 #1d4ed8; }
+
+    .cat-room {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      box-shadow: 0 7px 0 #047857, 0 12px 24px rgba(5, 150, 105, 0.28);
+    }
+    .cat-room:active { box-shadow: 0 2px 0 #047857; }
+
+    .cat-helpful {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      box-shadow: 0 7px 0 #b45309, 0 12px 24px rgba(217, 119, 6, 0.28);
+    }
+    .cat-helpful:active { box-shadow: 0 2px 0 #b45309; }
+
+    .cat-mixed {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      box-shadow: 0 7px 0 #be185d, 0 12px 24px rgba(219, 39, 119, 0.28);
+    }
+    .cat-mixed:active { box-shadow: 0 2px 0 #be185d; }
+
+    /* Şık Renkleri */
+    .opt-0 { background: #fff; border: 3px solid #cbd5e1; box-shadow: 0 6px 0 #94a3b8; color: #1e293b; }
+    .opt-0:hover:not(:disabled) { background: #f0f9ff; border-color: #38bdf8; box-shadow: 0 6px 0 #0284c7; }
+    .opt-1 { background: #fff; border: 3px solid #cbd5e1; box-shadow: 0 6px 0 #94a3b8; color: #1e293b; }
+    .opt-1:hover:not(:disabled) { background: #fdf4ff; border-color: #e879f9; box-shadow: 0 6px 0 #c026d3; }
+    .opt-2 { background: #fff; border: 3px solid #cbd5e1; box-shadow: 0 6px 0 #94a3b8; color: #1e293b; }
+    .opt-2:hover:not(:disabled) { background: #fefce8; border-color: #facc15; box-shadow: 0 6px 0 #ca8a04; }
+    .opt-3 { background: #fff; border: 3px solid #cbd5e1; box-shadow: 0 6px 0 #94a3b8; color: #1e293b; }
+    .opt-3:hover:not(:disabled) { background: #ecfdf5; border-color: #34d399; box-shadow: 0 6px 0 #059669; }
+
+    /* Doğru / Yanlış Durumları */
+    .opt-correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+      border-color: #15803d !important;
+      box-shadow: 0 6px 0 #166534, 0 0 24px rgba(34, 197, 94, 0.7) !important;
+      color: #ffffff !important;
+      transform: scale(1.03);
+    }
+    .opt-wrong {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+      border-color: #be123c !important;
+      box-shadow: 0 6px 0 #9f1239 !important;
+      color: #ffffff !important;
+    }
+    .opt-dim {
+      opacity: 0.55;
+      transform: scale(0.97);
+    }
+
+    /* Kelime Kartı Animasyonları */
+    .card-glow-green {
+      box-shadow: 0 10px 0 #16a34a, 0 0 40px rgba(34, 197, 94, 0.65) !important;
+      border-color: #22c55e !important;
+    }
+    .card-glow-red {
+      box-shadow: 0 10px 0 #e11d48, 0 0 32px rgba(225, 29, 72, 0.5) !important;
+      border-color: #f43f5e !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-12px) rotate(-1.5deg); }
+      36% { transform: translateX(12px) rotate(1.5deg); }
+      54% { transform: translateX(-8px) rotate(-1deg); }
+      72% { transform: translateX(8px) rotate(1deg); }
+    }
+    .animate-shake { animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-slow { animation: bounceSlow 2.2s infinite ease-in-out; }
+
+    /* +10 Uçan Puan Animasyonu */
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+      20% { transform: translate(-50%, -20px) scale(1.25); opacity: 1; }
+      100% { transform: translate(-50%, -95px) scale(1); opacity: 0; }
+    }
+    .floating-score {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 2.6rem;
+      color: #16a34a;
+      text-shadow: 0 3px 0 #ffffff, 0 6px 14px rgba(0,0,0,0.2);
+      z-index: 60;
+      animation: floatUpFade 1s ease-out forwards;
+    }
+
+    /* Konfeti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Ekran Geçişleri */
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Progress Bar Şerit Efekti */
+    .progress-fill {
+      background: linear-gradient(90deg, #38bdf8, #34d399, #facc15);
+      background-size: 200% 100%;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Dinle Butonu Pulse */
+    @keyframes speakPulse {
+      0% { box-shadow: 0 5px 0 #0369a1, 0 0 0 0 rgba(14, 165, 233, 0.55); }
+      70% { box-shadow: 0 5px 0 #0369a1, 0 0 0 14px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 5px 0 #0369a1, 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+    .btn-speak-playing {
+      animation: speakPulse 0.9s infinite;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center relative">
+
+  <!-- Arka Plan Dekoratif Baloncukları -->
+  <div class="bg-bubble w-48 h-48 bg-sky-300 -top-12 -left-12"></div>
+  <div class="bg-bubble w-64 h-64 bg-pink-300 -bottom-20 -right-16" style="animation-delay: -3s;"></div>
+  <div class="bg-bubble w-36 h-36 bg-amber-300 top-1/4 right-10" style="animation-delay: -6s;"></div>
+  <div class="bg-bubble w-40 h-40 bg-emerald-300 bottom-1/4 left-8" style="animation-delay: -9s;"></div>
+
+  <!-- Konfeti Patlama Katmanı -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ANA UYGULAMA KAPSAYICISI (Sabit Ekran / Kaydırmasız) -->
+  <div class="relative z-10 w-full max-w-4xl h-full flex flex-col px-3 sm:px-6 py-2 sm:py-4">
+
+    <!-- ÜST BAR: Ses Kontrolleri ve Ana Menü -->
+    <header class="w-full flex items-center justify-between gap-2 shrink-0 mb-2">
+      <div class="flex items-center gap-2">
+        <button id="btn-home" onclick="goHome()" class="hidden btn-3d bg-white hover:bg-slate-50 border-2 border-slate-300 shadow-[0_4px_0_#94a3b8] text-slate-700 font-display font-bold px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-sm sm:text-base flex items-center gap-1.5">
+          <span>🏠</span> <span class="hidden sm:inline">Konular</span>
+        </button>
+        <div id="mini-badge" class="bg-white/90 border-2 border-white shadow-sm px-3 py-1 rounded-2xl text-xs sm:text-sm font-extrabold text-indigo-700 tracking-wide">
+          Theme 4 • Family Life
+        </div>
+      </div>
+
+      <!-- Ses Açma/Kapatma Kontrolleri -->
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-auto-voice" onclick="toggleAutoVoice()" title="Otomatik Telaffuzu Aç/Kapat" class="btn-3d bg-sky-100 border-2 border-sky-300 shadow-[0_4px_0_#7dd3fc] text-sky-800 font-bold px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5">
+          <span id="auto-voice-icon">🗣️</span>
+          <span class="hidden sm:inline">Oto-Oku:</span>
+          <span id="auto-voice-label" class="font-black">AÇIK</span>
+        </button>
+        <button id="btn-toggle-sfx" onclick="toggleSfx()" title="Oyun Ses Efektlerini Aç/Kapat" class="btn-3d bg-amber-100 border-2 border-amber-300 shadow-[0_4px_0_#fcd34d] text-amber-800 font-bold px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5">
+          <span id="sfx-icon">🔊</span>
+          <span class="hidden sm:inline">Ses:</span>
+          <span id="sfx-label" class="font-black">AÇIK</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         1. EKRAN: KONU SEÇİM EKRANI
+         ========================================== -->
+    <section id="screen-home" class="screen active items-center justify-center flex-1 min-h-0">
+      <div class="text-center mb-4 sm:mb-7 animate-pop">
+        <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-1.5 rounded-full shadow-sm border-2 border-amber-300 text-amber-600 font-extrabold text-xs sm:text-sm mb-2">
+          <span>✨</span> İNGİLİZCE KELİME YARIŞMASI <span>✨</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-indigo-900 drop-shadow-sm leading-tight">
+          Hangi Konuyu Oynayalım?
+        </h1>
+        <p class="text-slate-600 font-bold text-sm sm:text-lg mt-1">
+          Bir kategori seç, kelimeleri dinle ve en yüksek puanı topla!
+        </p>
+      </div>
+
+      <!-- 4 Kategori Kartı (2x2 Grid) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 w-full max-w-2xl px-1">
+        <!-- Meslekler -->
+        <button onclick="startCategory('jobs')" class="btn-3d cat-jobs rounded-3xl p-4 sm:p-6 text-white text-left flex items-center gap-4 border-2 border-blue-300">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white/25 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            👩‍⚕️
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold leading-snug">Meslekler</div>
+            <div class="text-blue-100 text-xs sm:text-sm font-bold">Jobs • 12 Kelime</div>
+          </div>
+        </button>
+
+        <!-- Oda ve Ev Eşyaları -->
+        <button onclick="startCategory('room')" class="btn-3d cat-room rounded-3xl p-4 sm:p-6 text-white text-left flex items-center gap-4 border-2 border-emerald-300">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white/25 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            🛋️
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold leading-snug">Oda ve Ev Eşyaları</div>
+            <div class="text-emerald-100 text-xs sm:text-sm font-bold">Room &amp; House • 17 Kelime</div>
+          </div>
+        </button>
+
+        <!-- Yardımcı Kelimeler -->
+        <button onclick="startCategory('helpful')" class="btn-3d cat-helpful rounded-3xl p-4 sm:p-6 text-white text-left flex items-center gap-4 border-2 border-amber-200">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white/25 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            🌟
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold leading-snug">Yardımcı Kelimeler</div>
+            <div class="text-amber-100 text-xs sm:text-sm font-bold">Helpful Words • 6 Kelime</div>
+          </div>
+        </button>
+
+        <!-- Karışık -->
+        <button onclick="startCategory('mixed')" class="btn-3d cat-mixed rounded-3xl p-4 sm:p-6 text-white text-left flex items-center gap-4 border-2 border-pink-300">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 bg-white/25 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl shrink-0">
+            🚀
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold leading-snug">Karışık</div>
+            <div class="text-pink-100 text-xs sm:text-sm font-bold">Hepsi Bir Arada • 35 Kelime</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. EKRAN: OYUN / TEST EKRANI
+         ========================================== -->
+    <section id="screen-game" class="screen flex-1 min-h-0 justify-between py-1">
+      <!-- Skor, Seri ve İlerleme Çubuğu -->
+      <div class="w-full shrink-0 space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <!-- Kategori Adı & Soru Sayacı -->
+          <div class="bg-white/95 border-2 border-indigo-200 shadow-sm rounded-2xl px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2">
+            <span id="game-cat-icon" class="text-lg sm:text-xl">👩‍⚕️</span>
+            <span id="game-cat-title" class="font-display font-bold text-indigo-900 text-sm sm:text-base">Meslekler</span>
+            <span class="text-slate-300">|</span>
+            <span class="font-extrabold text-slate-600 text-sm sm:text-base"><span id="q-current">1</span> / <span id="q-total">12</span></span>
+          </div>
+
+          <!-- Seri (Streak) & Skor -->
+          <div class="flex items-center gap-2">
+            <div id="streak-badge" class="opacity-0 scale-75 transition-all duration-300 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-display font-bold px-3 py-1 sm:px-4 sm:py-1.5 rounded-2xl shadow-md text-xs sm:text-sm flex items-center gap-1">
+              <span>🔥</span> <span id="streak-text">2x Seri!</span>
+            </div>
+            <div class="bg-white/95 border-2 border-amber-300 shadow-sm rounded-2xl px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-1.5">
+              <span class="text-lg sm:text-xl">⭐</span>
+              <span id="score-value" class="font-display font-bold text-amber-600 text-lg sm:text-xl">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- İlerleme Çubuğu -->
+        <div class="w-full h-4 sm:h-5 bg-white/80 rounded-full p-1 border-2 border-white shadow-inner overflow-hidden">
+          <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- ORTA ALAN: İngilizce Kelime Kartı -->
+      <div class="flex-1 min-h-0 flex flex-col items-center justify-center my-2 sm:my-4">
+        <div id="word-card" class="w-full max-w-2xl bg-white rounded-[2rem] border-4 border-indigo-200 shadow-[0_10px_0_#a5b4fc,0_18px_36px_rgba(30,41,59,0.12)] px-5 py-6 sm:px-10 sm:py-9 flex flex-col items-center justify-center text-center transition-all duration-200">
+          <div class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-indigo-400 mb-1">
+            Bu kelimenin Türkçesi nedir?
+          </div>
+
+          <!-- Büyük İngilizce Kelime -->
+          <div id="word-text" class="font-display font-bold text-4xl sm:text-6xl text-indigo-950 tracking-tight my-1 sm:my-2 break-words leading-tight">
+            Teacher
+          </div>
+
+          <!-- Telaffuz Dinle Butonu -->
+          <button id="btn-speak" onclick="speakCurrentWord(true)" class="mt-3 sm:mt-4 btn-3d bg-gradient-to-b from-sky-400 to-sky-500 border-2 border-sky-300 shadow-[0_5px_0_#0369a1] text-white font-display font-bold px-5 py-2 sm:px-7 sm:py-2.5 rounded-full text-base sm:text-lg flex items-center gap-2">
+            <span class="text-xl sm:text-2xl">🔊</span>
+            <span>Dinle</span>
+          </button>
+
+          <!-- Geri Bildirim Mesajı -->
+          <div id="feedback-banner" class="h-7 mt-2 sm:mt-3 flex items-center justify-center font-display font-bold text-base sm:text-xl opacity-0 transition-opacity duration-200">
+            Harikasın! 🎉
+          </div>
+        </div>
+      </div>
+
+      <!-- ALT ALAN: 4 Renkli Türkçe Şık -->
+      <div class="w-full max-w-3xl mx-auto shrink-0 pb-1 sm:pb-2">
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <!-- Şıklar JS ile oluşturulur -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. EKRAN: SONUÇ / KUPA EKRANI
+         ========================================== -->
+    <section id="screen-result" class="screen items-center justify-center flex-1 min-h-0">
+      <div class="w-full max-w-lg bg-white/95 rounded-[2.2rem] border-4 border-amber-300 shadow-[0_12px_0_#f59e0b,0_20px_40px_rgba(0,0,0,0.12)] p-6 sm:p-9 text-center animate-pop">
+        <div id="result-trophy" class="text-6xl sm:text-7xl animate-bounce-slow mb-1">🏆</div>
+        <h2 id="result-title" class="font-display text-3xl sm:text-4xl font-bold text-indigo-900">Tebrikler Şampiyon!</h2>
+        <p id="result-subtitle" class="text-slate-600 font-bold text-sm sm:text-base mt-1">Harika bir iş çıkardın!</p>
+
+        <!-- Yıldızlar -->
+        <div id="result-stars" class="flex items-center justify-center gap-2 text-4xl sm:text-5xl my-4">
+          <span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <!-- İstatistik Kartları -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 my-4">
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-2.5 sm:p-3">
+            <div class="text-xs font-extrabold text-amber-600 uppercase">Puan</div>
+            <div id="res-score" class="font-display text-2xl sm:text-3xl font-bold text-amber-700">120</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-2.5 sm:p-3">
+            <div class="text-xs font-extrabold text-emerald-600 uppercase">Doğru</div>
+            <div id="res-correct" class="font-display text-2xl sm:text-3xl font-bold text-emerald-700">12/12</div>
+          </div>
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-2.5 sm:p-3">
+            <div class="text-xs font-extrabold text-orange-600 uppercase">En İyi Seri</div>
+            <div id="res-streak" class="font-display text-2xl sm:text-3xl font-bold text-orange-700">🔥 5</div>
+          </div>
+        </div>
+
+        <!-- Aksiyon Butonları -->
+        <div class="flex flex-col sm:flex-row gap-3 mt-5">
+          <button onclick="replayCategory()" class="flex-1 btn-3d bg-gradient-to-b from-emerald-400 to-emerald-500 border-2 border-emerald-300 shadow-[0_6px_0_#047857] text-white font-display font-bold py-3 sm:py-3.5 px-5 rounded-2xl text-lg flex items-center justify-center gap-2">
+            <span>🔄</span> Tekrar Oyna
+          </button>
+          <button onclick="goHome()" class="flex-1 btn-3d bg-gradient-to-b from-indigo-400 to-indigo-600 border-2 border-indigo-300 shadow-[0_6px_0_#3730a3] text-white font-display font-bold py-3 sm:py-3.5 px-5 rounded-2xl text-lg flex items-center justify-center gap-2">
+            <span>📚</span> Konu Seç
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. KELİME VERİTABANI (Kullanıcının verdiği tam liste)
+       ===================================================================== */
+    const WORD_BANK = {
+      jobs: {
+        title: "Meslekler (Jobs)",
+        icon: "👩‍⚕️",
+        words: [
+          { en: "Teacher", tr: "Öğretmen" },
+          { en: "Doctor", tr: "Doktor" },
+          { en: "Pilot", tr: "Pilot" },
+          { en: "Cook", tr: "Aşçı" },
+          { en: "Engineer", tr: "Mühendis" },
+          { en: "Dentist", tr: "Diş hekimi" },
+          { en: "Author", tr: "Yazar" },
+          { en: "Reporter", tr: "Muhabir" },
+          { en: "Officer", tr: "Memur" },
+          { en: "Manager", tr: "Yönetici / Müdür" },
+          { en: "Lawyer", tr: "Avukat" },
+          { en: "Director", tr: "Yönetmen" }
+        ]
+      },
+      room: {
+        title: "Oda ve Ev Eşyaları (Room & House)",
+        icon: "🛋️",
+        words: [
+          { en: "Box", tr: "Kutu" },
+          { en: "Toy", tr: "Oyuncak" },
+          { en: "Clock", tr: "Saat" },
+          { en: "Bookcase / Bookshelf", tr: "Kitaplık" },
+          { en: "Rubbish bin", tr: "Çöp kutusu" },
+          { en: "Laptop", tr: "Dizüstü bilgisayar" },
+          { en: "Carpet", tr: "Halı" },
+          { en: "Blanket", tr: "Battaniye" },
+          { en: "Mirror", tr: "Ayna" },
+          { en: "Light", tr: "Işık / Lamba" },
+          { en: "Shelf", tr: "Raf" },
+          { en: "Pillow", tr: "Yastık" },
+          { en: "Drawer", tr: "Çekmece" },
+          { en: "Curtain", tr: "Perde" },
+          { en: "Cooker", tr: "Ocak / Fırın" },
+          { en: "Sink", tr: "Lavabo" },
+          { en: "Refrigerator", tr: "Buzdolabı" }
+        ]
+      },
+      helpful: {
+        title: "Yardımcı Kelimeler (Helpful Words)",
+        icon: "🌟",
+        words: [
+          { en: "Garden", tr: "Bahçe" },
+          { en: "Kitchen", tr: "Mutfak" },
+          { en: "Hospital", tr: "Hastane" },
+          { en: "Company", tr: "Şirket" },
+          { en: "Help", tr: "Yardım etmek" },
+          { en: "Dream job", tr: "Hayalindeki meslek" }
+        ]
+      }
+    };
+
+    // Tüm kelimelerin birleştirilmiş havuzu (Karışık mod ve çeldiriciler için)
+    const ALL_WORDS = [
+      ...WORD_BANK.jobs.words,
+      ...WORD_BANK.room.words,
+      ...WORD_BANK.helpful.words
+    ];
+
+    /* =====================================================================
+       2. OYUN DURUMU (STATE)
+       ===================================================================== */
+    let currentCategoryKey = 'jobs';
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let isLocked = false;
+    let sfxEnabled = true;
+    let autoVoiceEnabled = true;
+    let nextQuestionTimer = null;
+
+    /* =====================================================================
+       3. WEB AUDIO API - HARİCİ DOSYASIZ OYUN SES EFEKTLERİ
+       ===================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type, startTime, duration, volume = 0.18, endFreq = null) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+      if (endFreq !== null) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(volume, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function playClickSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playTone(520, 'sine', now, 0.08, 0.12, 720);
+    }
+
+    function playCorrectSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Neşeli yükselen ding/chime melodisi (C5 -> E5 -> G5 -> C6)
+      playTone(523.25, 'triangle', now, 0.16, 0.2);
+      playTone(659.25, 'triangle', now + 0.09, 0.16, 0.2);
+      playTone(783.99, 'triangle', now + 0.18, 0.2, 0.2);
+      playTone(1046.5, 'sine', now + 0.27, 0.38, 0.22);
+    }
+
+    function playWrongSound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Komik boing/buzz sesi
+      playTone(260, 'sawtooth', now, 0.18, 0.13, 180);
+      playTone(180, 'square', now + 0.16, 0.28, 0.11, 110);
+    }
+
+    function playVictorySound() {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+      const times = [0, 0.11, 0.22, 0.34, 0.45, 0.58];
+      const durs = [0.12, 0.12, 0.12, 0.12, 0.12, 0.65];
+      notes.forEach((n, i) => {
+        playTone(n, 'triangle', now + times[i], durs[i], 0.22);
+      });
+    }
+
+    /* =====================================================================
+       4. WEB SPEECH API - İNGİLİZCE SESLİ TELAFFUZ
+       ===================================================================== */
+    function speakWord(text, isManual = false) {
+      if (!('speechSynthesis' in window)) return;
+      if (!isManual && (!autoVoiceEnabled)) return;
+
+      window.speechSynthesis.cancel();
+      // "Bookcase / Bookshelf" gibi eğik çizgili ifadeleri daha doğal okut
+      const cleanText = text.replace(/\s*\/\s*/g, ' or ');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'en-GB';
+      utter.rate = 0.88; // Çocuklar için anlaşılır hız
+      utter.pitch = 1.05;
+
+      const voices = window.speechSynthesis.getVoices();
+      const engVoice = voices.find(v => v.lang.startsWith('en-GB')) || voices.find(v => v.lang.startsWith('en-US')) || voices.find(v => v.lang.startsWith('en'));
+      if (engVoice) utter.voice = engVoice;
+
+      const speakBtn = document.getElementById('btn-speak');
+      if (speakBtn) {
+        utter.onstart = () => speakBtn.classList.add('btn-speak-playing');
+        utter.onend = () => speakBtn.classList.remove('btn-speak-playing');
+        utter.onerror = () => speakBtn.classList.remove('btn-speak-playing');
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentWord(isManual = false) {
+      if (questions[currentIndex]) {
+        if (isManual) playClickSound();
+        speakWord(questions[currentIndex].en, isManual);
+      }
+    }
+
+    // Sesleri önceden yükle (bazı tarayıcılarda gerekli)
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /* =====================================================================
+       5. KONFETİ ANİMASYONU (CANVAS)
+       ===================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function fireConfetti(count = 65, originX = window.innerWidth / 2, originY = window.innerHeight * 0.45) {
+      const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#ec4899', '#facc15'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 11 + 5;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 6,
+          size: Math.random() * 9 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 14,
+          gravity: 0.32,
+          life: 1,
+          decay: Math.random() * 0.012 + 0.012,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle'
+        });
+      }
+      if (!confettiAnimId) updateConfetti();
+    }
+
+    function updateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.life -= p.decay;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.life > 0);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(updateConfetti);
+      } else {
+        confettiAnimId = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* =====================================================================
+       6. YARDIMCI FONKSİYONLAR VE KONTROLLER
+       ===================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      const homeBtn = document.getElementById('btn-home');
+      if (screenId === 'screen-home') {
+        homeBtn.classList.add('hidden');
+      } else {
+        homeBtn.classList.remove('hidden');
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+      document.getElementById('sfx-label').textContent = sfxEnabled ? 'AÇIK' : 'KAPALI';
+      if (sfxEnabled) playClickSound();
+    }
+
+    function toggleAutoVoice() {
+      autoVoiceEnabled = !autoVoiceEnabled;
+      document.getElementById('auto-voice-icon').textContent = autoVoiceEnabled ? '🗣️' : '🤫';
+      document.getElementById('auto-voice-label').textContent = autoVoiceEnabled ? 'AÇIK' : 'KAPALI';
+      if (!autoVoiceEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      playClickSound();
+    }
+
+    function spawnFloatingScore(text, x, y) {
+      const el = document.createElement('div');
+      el.className = 'floating-score';
+      el.textContent = text;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    /* =====================================================================
+       7. OYUN AKIŞI
+       ===================================================================== */
+    function goHome() {
+      clearTimeout(nextQuestionTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      playClickSound();
+      showScreen('screen-home');
+    }
+
+    function startCategory(catKey) {
+      clearTimeout(nextQuestionTimer);
+      getAudioCtx(); // Kullanıcı etkileşimi ile sesi başlat
+      playClickSound();
+      currentCategoryKey = catKey;
+
+      let pool = [];
+      let title = '';
+      let icon = '';
+
+      if (catKey === 'mixed') {
+        pool = ALL_WORDS;
+        title = 'Karışık (Hepsi)';
+        icon = '🚀';
+      } else {
+        pool = WORD_BANK[catKey].words;
+        title = WORD_BANK[catKey].title.split(' (')[0];
+        icon = WORD_BANK[catKey].icon;
+      }
+
+      questions = shuffleArray(pool);
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      streak = 0;
+      bestStreak = 0;
+
+      document.getElementById('game-cat-icon').textContent = icon;
+      document.getElementById('game-cat-title').textContent = title;
+      document.getElementById('q-total').textContent = questions.length;
+      document.getElementById('score-value').textContent = '0';
+      updateStreakBadge();
+
+      showScreen('screen-game');
+      renderQuestion();
+    }
+
+    function replayCategory() {
+      startCategory(currentCategoryKey);
+    }
+
+    function updateStreakBadge() {
+      const badge = document.getElementById('streak-badge');
+      const text = document.getElementById('streak-text');
+      if (streak >= 2) {
+        badge.classList.remove('opacity-0', 'scale-75');
+        badge.classList.add('opacity-100', 'scale-100');
+        text.textContent = `${streak}x Seri! ${streak >= 4 ? 'Efsane!' : 'Harikasın!'}`;
+      } else {
+        badge.classList.add('opacity-0', 'scale-75');
+        badge.classList.remove('opacity-100', 'scale-100');
+      }
+    }
+
+    function renderQuestion() {
+      isLocked = false;
+      const q = questions[currentIndex];
+
+      // Sayaç & Progress Bar
+      document.getElementById('q-current').textContent = currentIndex + 1;
+      const pct = (currentIndex / questions.length) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      // Kart sıfırla ve animasyonla getir
+      const card = document.getElementById('word-card');
+      card.classList.remove('card-glow-green', 'card-glow-red', 'animate-shake', 'animate-pop');
+      void card.offsetWidth; // reflow
+      card.classList.add('animate-pop');
+
+      document.getElementById('word-text').textContent = q.en;
+
+      const feedback = document.getElementById('feedback-banner');
+      feedback.classList.add('opacity-0');
+      feedback.textContent = '';
+
+      // 1 doğru + 3 rastgele yanlış şık oluştur (aynı kategoriden öncelikli, yoksa tüm havuzdan)
+      const sameCategoryWords = currentCategoryKey === 'mixed'
+        ? ALL_WORDS
+        : WORD_BANK[currentCategoryKey].words;
+      let wrongPool = sameCategoryWords.filter(w => w.tr !== q.tr);
+      if (wrongPool.length < 3) {
+        wrongPool = ALL_WORDS.filter(w => w.tr !== q.tr);
+      }
+      const wrongChoices = shuffleArray(wrongPool).slice(0, 3);
+      const options = shuffleArray([q, ...wrongChoices]);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const letterColors = ['bg-sky-500', 'bg-fuchsia-500', 'bg-amber-500', 'bg-emerald-500'];
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+
+      options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `btn-3d opt-${idx} rounded-2xl sm:rounded-3xl p-3 sm:p-4 font-display font-bold text-lg sm:text-2xl flex items-center gap-3 text-left transition-all duration-200`;
+        btn.dataset.correct = (opt.tr === q.tr) ? 'true' : 'false';
+        btn.innerHTML = `
+          <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl ${letterColors[idx]} text-white flex items-center justify-center text-base sm:text-xl shrink-0 shadow-sm">${letters[idx]}</span>
+          <span class="leading-snug break-words">${opt.tr}</span>
+        `;
+        btn.onclick = (e) => handleAnswer(btn, e);
+        grid.appendChild(btn);
+      });
+
+      // Otomatik telaffuz
+      if (autoVoiceEnabled) {
+        setTimeout(() => speakWord(q.en, false), 180);
+      }
+    }
+
+    function handleAnswer(selectedBtn, event) {
+      if (isLocked) return;
+      isLocked = true;
+
+      const isCorrect = selectedBtn.dataset.correct === 'true';
+      const allButtons = Array.from(document.querySelectorAll('#options-grid button'));
+      const card = document.getElementById('word-card');
+      const feedback = document.getElementById('feedback-banner');
+
+      allButtons.forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        correctCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        score += 10;
+
+        document.getElementById('score-value').textContent = score;
+        updateStreakBadge();
+
+        selectedBtn.classList.add('opt-correct');
+        allButtons.forEach(b => { if (b !== selectedBtn) b.classList.add('opt-dim'); });
+
+        card.classList.add('card-glow-green');
+        const praises = ['Süpersin! 🎉', 'Harikasın! 🌟', 'Bravo! 🚀', 'Mükemmel! 👏', 'Aferin! ⭐'];
+        feedback.textContent = praises[Math.floor(Math.random() * praises.length)];
+        feedback.className = 'h-7 mt-2 sm:mt-3 flex items-center justify-center font-display font-bold text-base sm:text-xl text-emerald-600 opacity-100 transition-opacity duration-200';
+
+        // Ses, Konfeti ve +10 Uçan Puan
+        playCorrectSound();
+        const rect = selectedBtn.getBoundingClientRect();
+        const originX = rect.left + rect.width / 2;
+        const originY = rect.top + rect.height / 2;
+        fireConfetti(60, originX, originY);
+        spawnFloatingScore('+10', originX, rect.top);
+      } else {
+        streak = 0;
+        updateStreakBadge();
+
+        selectedBtn.classList.add('opt-wrong');
+        allButtons.forEach(b => {
+          if (b.dataset.correct === 'true') {
+            b.classList.add('opt-correct');
+          } else if (b !== selectedBtn) {
+            b.classList.add('opt-dim');
+          }
+        });
+
+        card.classList.add('card-glow-red', 'animate-shake');
+        feedback.textContent = 'Doğru cevap yeşil olan! 💪';
+        feedback.className = 'h-7 mt-2 sm:mt-3 flex items-center justify-center font-display font-bold text-base sm:text-xl text-rose-600 opacity-100 transition-opacity duration-200';
+
+        playWrongSound();
+      }
+
+      // Sonraki soruya veya sonuç ekranına geç
+      nextQuestionTimer = setTimeout(() => {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }, isCorrect ? 1250 : 1850);
+    }
+
+    function showResults() {
+      document.getElementById('progress-bar').style.width = '100%';
+      showScreen('screen-result');
+
+      const total = questions.length;
+      const ratio = correctCount / total;
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-streak').textContent = `🔥 ${bestStreak}`;
+
+      let starsHtml = '';
+      let trophy = '🏆';
+      let title = 'Tebrikler Şampiyon!';
+      let subtitle = 'Harika bir iş çıkardın, tüm kelimeleri kaptın!';
+
+      if (ratio >= 0.85) {
+        starsHtml = '<span>⭐</span><span>⭐</span><span>⭐</span>';
+        trophy = '🏆';
+        title = 'Tebrikler Şampiyon!';
+        subtitle = 'Muhteşem bir performans! 🚀';
+      } else if (ratio >= 0.55) {
+        starsHtml = '<span>⭐</span><span>⭐</span><span class="opacity-25">⭐</span>';
+        trophy = '🥈';
+        title = 'Çok İyisin!';
+        subtitle = 'Biraz daha pratikle şampiyon olabilirsin! 💪';
+      } else {
+        starsHtml = '<span>⭐</span><span class="opacity-25">⭐</span><span class="opacity-25">⭐</span>';
+        trophy = '🌟';
+        title = 'Güzel Başlangıç!';
+        subtitle = 'Tekrar oynayıp rekorunu kırabilirsin! 😊';
+      }
+
+      document.getElementById('result-trophy').textContent = trophy;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-subtitle').textContent = subtitle;
+      document.getElementById('result-stars').innerHTML = starsHtml;
+
+      playVictorySound();
+      // Büyük zafer konfetisi
+      fireConfetti(100, window.innerWidth * 0.3, window.innerHeight * 0.4);
+      setTimeout(() => fireConfetti(100, window.innerWidth * 0.7, window.innerHeight * 0.4), 250);
+    }
+  </script>
+</body>
+</html>

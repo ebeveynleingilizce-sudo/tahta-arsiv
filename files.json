@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:39:04.142772+00:00",
+  "generatedAt": "2026-12-18T06:51:41.049918+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -12,6 +12,14 @@
           "ext": ".pdf",
           "size": 115624,
           "modifiedAt": "2026-12-18T09:38:45+03:00"
+        },
+        {
+          "name": "6. sınıf kelime_yar_mas_theme_4_family_life.html",
+          "path": "dosyalar/6-sinif/6. sınıf kelime_yar_mas_theme_4_family_life.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 40915,
+          "modifiedAt": "2026-12-18T06:51:29.298601+00:00"
         },
         {
           "name": "sayfa_59_cevapli_turkce.html",
