@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:51:58.886788+00:00",
+  "generatedAt": "2026-12-18T06:52:57.474107+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -20,6 +20,14 @@
           "ext": ".html",
           "size": 40915,
           "modifiedAt": "2026-12-18T09:51:41+03:00"
+        },
+        {
+          "name": "Gemini_Generated_Image_86f3c75e41563240.jpeg",
+          "path": "dosyalar/6-sinif/Gemini_Generated_Image_86f3c75e41563240.jpeg",
+          "folder": "",
+          "ext": ".jpeg",
+          "size": 2441774,
+          "modifiedAt": "2026-12-18T05:53:17.726199+00:00"
         },
         {
           "name": "sayfa_59_cevapli_turkce.html",
