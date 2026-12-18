@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:42:28.782950+00:00",
+  "generatedAt": "2026-12-18T08:18:30.619320+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -186,6 +186,14 @@
           "modifiedAt": "2026-12-16T10:35:30+03:00"
         },
         {
+          "name": "8.sınıf sayfa 70.png.webp",
+          "path": "dosyalar/8-sinif/8.sınıf sayfa 70.png.webp",
+          "folder": "",
+          "ext": ".webp",
+          "size": 167186,
+          "modifiedAt": "2026-12-18T08:18:29.417990+00:00"
+        },
+        {
           "name": "8.sınıf sayfa 71.png",
           "path": "dosyalar/8-sinif/8.sınıf sayfa 71.png",
           "folder": "",
@@ -200,6 +208,22 @@
           "ext": ".pdf",
           "size": 75274,
           "modifiedAt": "2026-12-16T10:38:02+03:00"
+        },
+        {
+          "name": "8_sinif_sayfa_70.webp",
+          "path": "dosyalar/8-sinif/8_sinif_sayfa_70.webp",
+          "folder": "",
+          "ext": ".webp",
+          "size": 167186,
+          "modifiedAt": "2026-12-18T08:18:28.857749+00:00"
+        },
+        {
+          "name": "8_sinif_sayfa_74.webp",
+          "path": "dosyalar/8-sinif/8_sinif_sayfa_74.webp",
+          "folder": "",
+          "ext": ".webp",
+          "size": 175862,
+          "modifiedAt": "2026-12-18T08:18:28.287992+00:00"
         },
         {
           "name": "on_the_phone.html",
