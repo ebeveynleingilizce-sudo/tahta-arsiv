@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:52:12.130430+00:00",
+  "generatedAt": "2026-12-21T07:34:34.391458+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -293,7 +293,7 @@
           "folder": "",
           "ext": ".html",
           "size": 55438,
-          "modifiedAt": "2026-12-21T06:52:09.080760+00:00"
+          "modifiedAt": "2026-12-21T09:53:52+03:00"
         },
         {
           "name": "9_sinif_sayfa_56_kelime_ve_alistirma_2_sayfa.pdf",
@@ -472,7 +472,16 @@
     {
       "id": "12-sinif",
       "label": "12. Sınıf",
-      "files": []
+      "files": [
+        {
+          "name": "12_sinif_sayfa_41_42_kelime_oyunu.html",
+          "path": "dosyalar/12-sinif/12_sinif_sayfa_41_42_kelime_oyunu.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 46297,
+          "modifiedAt": "2026-12-21T07:34:30.734295+00:00"
+        }
+      ]
     }
   ]
 }

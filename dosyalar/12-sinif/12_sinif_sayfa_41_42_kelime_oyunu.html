@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>12. Sınıf İngilizce · Sayfa 41-42 Kelime Oyunu</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #131c31;
+      --card: #162033;
+      --card-2: #1f2d47;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #2c3e5e;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --orange: #fb923c;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b2a4a 0%, #0b1120 68%);
+      color: var(--text);
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .app {
+      max-width: 760px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom));
+      gap: 12px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(22, 32, 51, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-stat {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-combo {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .pill-combo.show { display: flex; align-items: center; gap: 4px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn:hover { background: #293c5e; }
+
+    /* Mode Tabs & Filter */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .mode-btn .m-ico { font-size: 1.2rem; }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(2, 132, 199, 0.25));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.18);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #082f49;
+    }
+
+    .best-badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .best-badge span { color: var(--accent); font-weight: 800; }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--purple));
+      transition: width 0.25s ease;
+    }
+
+    /* Flashcard Mode */
+    .flash-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      background: linear-gradient(160deg, #1a2742 0%, #131c31 100%);
+      transition: transform 0.15s;
+    }
+    .flash-card:active { transform: scale(0.99); }
+
+    .flash-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .tag.pos {
+      background: rgba(168, 85, 247, 0.14);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .flash-word {
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      margin: 14px 0 6px;
+      line-height: 1.2;
+    }
+    .flash-pron {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .flash-meaning {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      width: 100%;
+      display: none;
+    }
+    .flash-card.flipped .flash-meaning { display: block; }
+    .flash-tr {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .flash-ex {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+    .flash-ex-tr {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .flash-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border-color: #22c55e;
+      color: #fff;
+    }
+    .btn-red {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    /* Quiz Mode */
+    .quiz-prompt {
+      text-align: center;
+      padding: 14px 8px;
+    }
+    .quiz-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .quiz-word {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      font-weight: 900;
+      margin: 8px 0 4px;
+      color: #fff;
+    }
+    .quiz-sub {
+      font-size: 0.86rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .mode-tabs { grid-template-columns: repeat(5, 1fr); }
+      .mode-btn { font-size: 0.7rem; padding: 8px 2px; }
+    }
+
+    .opt-btn {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 14px;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #263858; }
+    .opt-btn .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #86efac;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feedback-box.show { display: flex; }
+    .feedback-box.ok { background: var(--green-bg); border: 1px solid rgba(34,197,94,0.4); color: #bbf7d0; }
+    .feedback-box.err { background: var(--red-bg); border: 1px solid rgba(239,68,68,0.4); color: #fecaca; }
+
+    /* Matching Mode */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-tile {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      cursor: pointer;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+    .match-tile.selected {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fef08a;
+      transform: scale(1.02);
+    }
+    .match-tile.matched {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #86efac;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .match-tile.shake {
+      border-color: var(--red);
+      background: var(--red-bg);
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Word Builder Mode */
+    .slots-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 16px 0;
+    }
+    .letter-slot {
+      width: 38px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fff;
+      text-transform: lowercase;
+    }
+    .letter-slot.space {
+      width: 16px;
+      background: transparent;
+      border: none;
+    }
+    .letter-slot.filled {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .letter-slot.fixed {
+      border-color: rgba(250, 204, 21, 0.45);
+      color: var(--accent);
+    }
+    .letter-slot.ok { border-color: var(--green); background: var(--green-bg); color: #86efac; }
+    .letter-slot.err { border-color: var(--red); background: var(--red-bg); }
+
+    .letter-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .bank-key {
+      min-width: 42px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .bank-key:active { transform: scale(0.92); }
+    .bank-key:disabled { opacity: 0.28; cursor: default; }
+
+    /* Blitz Mode */
+    .blitz-timer {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-align: center;
+    }
+    .blitz-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin: 12px 0;
+    }
+    .blitz-en { font-size: 1.8rem; font-weight: 900; color: #fff; }
+    .blitz-eq { font-size: 1.2rem; color: var(--muted); margin: 6px 0; }
+    .blitz-tr { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
+
+    .result-box {
+      text-align: center;
+      padding: 24px 16px;
+    }
+    .result-big { font-size: 2.5rem; margin-bottom: 8px; }
+    .result-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 6px; }
+    .result-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">12. Sınıf · Sayfa 41–42 Kelime Oyunu</div>
+        <div class="brand-sub">Theme 3: Human Rights · Önemli Kelimeler</div>
+      </div>
+      <div class="top-actions">
+        <div class="pill-combo" id="comboPill">🔥 <span id="comboVal">0</span>x</div>
+        <div class="pill-stat">⭐ <span id="scoreVal">0</span></div>
+        <button class="icon-btn" id="soundBtn" title="Ses Efektleri Aç/Kapa">🔊</button>
+        <button class="icon-btn" id="fsBtn" title="Tam Ekran">⛶</button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="quiz"><span class="m-ico">🎯</span>Test</button>
+        <button class="mode-btn" data-mode="match"><span class="m-ico">🧩</span>Eşleştir</button>
+        <button class="mode-btn" data-mode="builder"><span class="m-ico">🔤</span>Harf Avı</button>
+        <button class="mode-btn" data-mode="blitz"><span class="m-ico">⚡</span>45sn Tur</button>
+        <button class="mode-btn" data-mode="flash"><span class="m-ico">🃏</span>Kartlar</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">Tümü (24)</button>
+          <button class="filter-pill" data-filter="41">Sayfa 41 (14)</button>
+          <button class="filter-pill" data-filter="42">Sayfa 42 (10)</button>
+        </div>
+        <div class="best-badge">Rekor: <span id="bestVal">0</span></div>
+      </div>
+    </div>
+
+    <main class="stage" id="stage"></main>
+  </div>
+
+  <script>
+    const WORDS = [
+      // Sayfa 41
+      { en: "disability", tr: "engellilik, engel", pos: "isim", page: "41", pron: "dis-ı-Bİ-lı-ti", example: "People with disabilities deserve equal opportunities.", exampleTr: "Engelli bireyler eşit fırsatları hak eder." },
+      { en: "disabled", tr: "engelli", pos: "sıfat", page: "41", pron: "dis-EY-bıld", example: "Schools should be accessible for disabled students.", exampleTr: "Okullar engelli öğrenciler için erişilebilir olmalıdır." },
+      { en: "refugee", tr: "mülteci", pos: "isim", page: "41", pron: "ref-yu-Cİ", example: "Refugee children often face challenges in education.", exampleTr: "Mülteci çocuklar eğitimde sık sık zorluklarla karşılaşır." },
+      { en: "access", tr: "erişim, ulaşım", pos: "isim", page: "41", pron: "EK-ses", example: "Every child should have easy access to education.", exampleTr: "Her çocuk eğitime kolay erişime sahip olmalıdır." },
+      { en: "challenge", tr: "zorluk, meydan okuma", pos: "isim", page: "41", pron: "ÇE-lınc", example: "Students face many challenges when enrolling in a school.", exampleTr: "Öğrenciler okula kaydolurken birçok zorlukla karşılaşır." },
+      { en: "enroll", tr: "kayıt olmak", pos: "fiil", page: "41", pron: "in-ROL", example: "Children want to enroll in a local school.", exampleTr: "Çocuklar yerel bir okula kayıt olmak istiyor." },
+      { en: "attend", tr: "katılmak, devam etmek", pos: "fiil", page: "41", pron: "ı-TEND", example: "All children should attend school with their peers.", exampleTr: "Tüm çocuklar akranlarıyla birlikte okula devam etmelidir." },
+      { en: "separate", tr: "ayırmak, ayrı", pos: "fiil/sıfat", page: "41", pron: "SE-pı-reyt", example: "Children should not be separated from their families.", exampleTr: "Çocuklar ailelerinden ayrılmamalıdır." },
+      { en: "community", tr: "toplum, topluluk", pos: "isim", page: "41", pron: "kı-MYU-nı-ti", example: "Inclusive schools connect students with the community.", exampleTr: "Kapsayıcı okullar öğrencileri toplumla buluşturur." },
+      { en: "bully", tr: "zorba, zorbalık yapmak", pos: "isim/fiil", page: "41", pron: "BU-li", example: "We must stop bullies at school.", exampleTr: "Okuldaki zorbaları durdurmalıyız." },
+      { en: "violent", tr: "şiddet içeren, şiddetli", pos: "sıfat", page: "41", pron: "VA-yı-lınt", example: "Nobody should act in a violent manner.", exampleTr: "Kimse şiddet içeren bir tavırla hareket etmemelidir." },
+      { en: "barrier", tr: "engel, bariyer", pos: "isim", page: "41", pron: "BE-ri-yır", example: "Lack of ramps is a barrier to education.", exampleTr: "Rampa eksikliği eğitime bir engeldir." },
+      { en: "estimate", tr: "tahmin etmek", pos: "fiil", page: "41", pron: "ES-tı-meyt", example: "Experts estimate that millions need support.", exampleTr: "Uzmanlar milyonlarca kişinin desteğe ihtiyacı olduğunu tahmin ediyor." },
+      { en: "encourage", tr: "teşvik etmek, cesaretlendirmek", pos: "fiil", page: "41", pron: "in-KA-rıc", example: "Teachers encourage students to express their ideas.", exampleTr: "Öğretmenler öğrencileri fikirlerini ifade etmeye teşvik eder." },
+
+      // Sayfa 42
+      { en: "inaccessible", tr: "erişilemez, ulaşılamaz", pos: "sıfat", page: "42", pron: "in-ek-SE-sı-bıl", example: "Inaccessible school buildings prevent equal education.", exampleTr: "Erişilemez okul binaları eşit eğitimi engeller." },
+      { en: "discrimination", tr: "ayrımcılık", pos: "isim", page: "42", pron: "dis-kri-mı-NEY-şın", example: "We must fight against discrimination.", exampleTr: "Ayrımcılığa karşı mücadele etmeliyiz." },
+      { en: "unfortunately", tr: "maalesef, ne yazık ki", pos: "zarf", page: "42", pron: "an-FOR-çı-nıt-li", example: "Unfortunately, some children still cannot go to school.", exampleTr: "Maalesef bazı çocuklar hâlâ okula gidemiyor." },
+      { en: "rapidly", tr: "hızla, çabucak", pos: "zarf", page: "42", pron: "RE-pid-li", example: "Educational opportunities are growing rapidly.", exampleTr: "Eğitim fırsatları hızla artıyor." },
+      { en: "government", tr: "hükümet, devlet", pos: "isim", page: "42", pron: "GA-vırn-mınt", example: "Governments should protect human rights.", exampleTr: "Hükümetler insan haklarını korumalıdır." },
+      { en: "meet the needs", tr: "ihtiyaçları karşılamak", pos: "ifade", page: "42", pron: "miit dı niidz", example: "Schools must meet the needs of all students.", exampleTr: "Okullar tüm öğrencilerin ihtiyaçlarını karşılamalıdır." },
+      { en: "disadvantaged", tr: "dezavantajlı", pos: "sıfat", page: "42", pron: "dis-ıd-VAN-tıcd", example: "We should support disadvantaged people in society.", exampleTr: "Toplumdaki dezavantajlı insanları desteklemeliyiz." },
+      { en: "civic duty", tr: "vatandaşlık görevi", pos: "ifade", page: "42", pron: "Sİ-vik DYU-ti", example: "Protecting human rights is a civic duty.", exampleTr: "İnsan haklarını korumak bir vatandaşlık görevidir." },
+      { en: "citizen", tr: "vatandaş", pos: "isim", page: "42", pron: "Sİ-tı-zın", example: "Every citizen has equal rights and responsibilities.", exampleTr: "Her vatandaş eşit haklara ve sorumluluklara sahiptir." },
+      { en: "improve", tr: "geliştirmek, iyileştirmek", pos: "fiil", page: "42", pron: "im-PRUV", example: "How can we improve the rights of disadvantaged people?", exampleTr: "Dezavantajlı insanların haklarını nasıl iyileştirebiliriz?" }
+    ];
+
+    const state = {
+      mode: "quiz",
+      filter: "all",
+      score: 0,
+      combo: 0,
+      best: Number(localStorage.getItem("s12_p41_42_best") || 0),
+      sound: true,
+      // flashcard
+      flashIdx: 0,
+      flashList: [],
+      // quiz
+      quizList: [],
+      quizIdx: 0,
+      quizLocked: false,
+      // match
+      matchRound: [],
+      matchSelectedEn: null,
+      matchSelectedTr: null,
+      matchMatched: 0,
+      matchMoves: 0,
+      // builder
+      builderList: [],
+      builderIdx: 0,
+      builderGuess: [],
+      builderBank: [],
+      builderLocked: false,
+      // blitz
+      blitzTimer: null,
+      blitzLeft: 45,
+      blitzCurrent: null,
+      blitzCorrectCount: 0,
+      blitzTotalCount: 0,
+      blitzRunning: false
+    };
+
+    const stage = document.getElementById("stage");
+    const scoreVal = document.getElementById("scoreVal");
+    const comboVal = document.getElementById("comboVal");
+    const comboPill = document.getElementById("comboPill");
+    const bestVal = document.getElementById("bestVal");
+    const soundBtn = document.getElementById("soundBtn");
+    const fsBtn = document.getElementById("fsBtn");
+
+    bestVal.textContent = state.best;
+
+    // Audio synthesizer
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "ok") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "err") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(170, now + 0.1);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + i * 0.08);
+            g.gain.setValueAtTime(0.12, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + i * 0.08);
+            o.stop(now + i * 0.08 + 0.24);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getPool() {
+      if (state.filter === "all") return WORDS;
+      return WORDS.filter(w => w.page === state.filter);
+    }
+
+    function addScore(pts) {
+      state.combo += 1;
+      const mult = state.combo >= 5 ? 2 : state.combo >= 3 ? 1.5 : 1;
+      const gained = Math.round(pts * mult);
+      state.score += gained;
+      scoreVal.textContent = state.score;
+      comboVal.textContent = state.combo;
+      comboPill.classList.toggle("show", state.combo >= 2);
+      if (state.score > state.best) {
+        state.best = state.score;
+        bestVal.textContent = state.best;
+        localStorage.setItem("s12_p41_42_best", String(state.best));
+      }
+      return gained;
+    }
+
+    function resetCombo() {
+      state.combo = 0;
+      comboPill.classList.remove("show");
+    }
+
+    function clearTimers() {
+      if (state.blitzTimer) {
+        clearInterval(state.blitzTimer);
+        state.blitzTimer = null;
+      }
+      state.blitzRunning = false;
+    }
+
+    // ---------- MODE 1: QUIZ ----------
+    function startQuiz() {
+      clearTimers();
+      state.quizList = shuffle(getPool());
+      state.quizIdx = 0;
+      state.quizLocked = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      if (state.quizIdx >= state.quizList.length) {
+        playTone("win");
+        stage.innerHTML = `
+          <div class="card result-box">
+            <div class="result-big">🏆</div>
+            <div class="result-title">Test Tamamlandı!</div>
+            <div class="result-sub">${state.quizList.length} kelimenin tamamını bitirdin. Toplam puanın: <b>${state.score}</b></div>
+            <button class="btn btn-primary" onclick="startQuiz()">🔄 Tekrar Oyna</button>
+          </div>`;
+        return;
+      }
+
+      const item = state.quizList[state.quizIdx];
+      const others = shuffle(WORDS.filter(w => w.en !== item.en)).slice(0, 3);
+      const options = shuffle([item, ...others]);
+      const pct = Math.round((state.quizIdx / state.quizList.length) * 100);
+      const keys = ["A", "B", "C", "D"];
+
+      stage.innerHTML = `
+        <div class="progress-wrap">
+          <span>Soru ${state.quizIdx + 1} / ${state.quizList.length}</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span>Sayfa ${item.page}</span>
+        </div>
+        <div class="card">
+          <div class="quiz-prompt">
+            <div class="quiz-label">Bu kelimenin Türkçe anlamı nedir?</div>
+            <div class="quiz-word">${item.en}</div>
+            <div class="quiz-sub">${item.pos} · 🔊 <button class="filter-pill" id="speakQuizBtn" style="margin-left:4px;">Dinle</button></div>
+          </div>
+          <div class="options-grid" id="quizOptions">
+            ${options.map((opt, idx) => `
+              <button class="opt-btn" data-correct="${opt.en === item.en}">
+                <span class="opt-key">${keys[idx]}</span>
+                <span>${opt.tr}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="quizFeedback">
+            <div id="quizFeedbackText"></div>
+            <button class="btn btn-primary" id="quizNextBtn">Sonraki →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("speakQuizBtn").onclick = () => speak(item.en);
+
+      const btns = document.querySelectorAll("#quizOptions .opt-btn");
+      btns.forEach(btn => {
+        btn.onclick = () => {
+          if (state.quizLocked) return;
+          state.quizLocked = true;
+          const isOk = btn.dataset.correct === "true";
+          btns.forEach(b => {
+            b.disabled = true;
+            if (b.dataset.correct === "true") b.classList.add("correct");
+          });
+
+          const fb = document.getElementById("quizFeedback");
+          const fbText = document.getElementById("quizFeedbackText");
+          if (isOk) {
+            playTone("ok");
+            const pts = addScore(10);
+            fb.className = "feedback-box show ok";
+            fbText.innerHTML = `✅ <b>Doğru! (+${pts} puan)</b><br><small>${item.example}</small>`;
+          } else {
+            btn.classList.add("wrong");
+            playTone("err");
+            resetCombo();
+            fb.className = "feedback-box show err";
+            fbText.innerHTML = `❌ <b>Doğrusu:</b> ${item.tr}<br><small>${item.example}</small>`;
+          }
+        };
+      });
+
+      document.getElementById("quizNextBtn").onclick = () => {
+        state.quizIdx += 1;
+        state.quizLocked = false;
+        renderQuiz();
+      };
+    }
+
+    // ---------- MODE 2: MATCHING ----------
+    function startMatch() {
+      clearTimers();
+      const pool = shuffle(getPool());
+      const round = pool.slice(0, Math.min(6, pool.length));
+      state.matchRound = {
+        enList: shuffle(round),
+        trList: shuffle(round),
+        matchedKeys: new Set()
+      };
+      state.matchSelectedEn = null;
+      state.matchSelectedTr = null;
+      state.matchMoves = 0;
+      renderMatch();
+    }
+
+    function renderMatch() {
+      const { enList, trList, matchedKeys } = state.matchRound;
+      if (matchedKeys.size === enList.length) {
+        playTone("win");
+        const bonus = Math.max(10, 40 - state.matchMoves * 2);
+        addScore(bonus);
+        stage.innerHTML = `
+          <div class="card result-box">
+            <div class="result-big">🎉</div>
+            <div class="result-title">Harika Eşleştirme!</div>
+            <div class="result-sub">${state.matchMoves} hamlede tüm kelimeleri eşleştirdin (+${bonus} bonus puan).</div>
+            <button class="btn btn-primary" onclick="startMatch()">🧩 Yeni Tur</button>
+          </div>`;
+        return;
+      }
+
+      stage.innerHTML = `
+        <div class="progress-wrap">
+          <span>Eşleşen: ${matchedKeys.size} / ${enList.length}</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:${Math.round((matchedKeys.size / enList.length)*100)}%"></div></div>
+          <span>Hamle: ${state.matchMoves}</span>
+        </div>
+        <div class="card">
+          <div style="text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Soldan İngilizce kelimeyi, sağdan Türkçe anlamını seç</div>
+          <div class="match-grid">
+            <div class="match-col">
+              ${enList.map(w => `
+                <button class="match-tile ${matchedKeys.has(w.en) ? 'matched' : ''} ${state.matchSelectedEn === w.en ? 'selected' : ''}" data-side="en" data-val="${w.en}">
+                  ${w.en}
+                </button>`).join("")}
+            </div>
+            <div class="match-col">
+              ${trList.map(w => `
+                <button class="match-tile ${matchedKeys.has(w.en) ? 'matched' : ''} ${state.matchSelectedTr === w.en ? 'selected' : ''}" data-side="tr" data-val="${w.en}">
+                  ${w.tr}
+                </button>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".match-tile").forEach(tile => {
+        tile.onclick = () => {
+          const side = tile.dataset.side;
+          const val = tile.dataset.val;
+          if (side === "en") {
+            state.matchSelectedEn = val;
+            speak(val);
+          } else {
+            state.matchSelectedTr = val;
+          }
+
+          if (state.matchSelectedEn && state.matchSelectedTr) {
+            state.matchMoves += 1;
+            if (state.matchSelectedEn === state.matchSelectedTr) {
+              playTone("ok");
+              matchedKeys.add(state.matchSelectedEn);
+              addScore(10);
+              state.matchSelectedEn = null;
+              state.matchSelectedTr = null;
+              renderMatch();
+            } else {
+              playTone("err");
+              resetCombo();
+              const selTiles = document.querySelectorAll(".match-tile.selected");
+              selTiles.forEach(t => t.classList.add("shake"));
+              state.matchSelectedEn = null;
+              state.matchSelectedTr = null;
+              setTimeout(renderMatch, 320);
+            }
+          } else {
+            renderMatch();
+          }
+        };
+      });
+    }
+
+    // ---------- MODE 3: WORD BUILDER ----------
+    function startBuilder() {
+      clearTimers();
+      state.builderList = shuffle(getPool());
+      state.builderIdx = 0;
+      prepareBuilderWord();
+    }
+
+    function prepareBuilderWord() {
+      if (state.builderIdx >= state.builderList.length) {
+        renderBuilder();
+        return;
+      }
+      const word = state.builderList[state.builderIdx].en.toLowerCase();
+      state.builderLocked = false;
+      const chars = word.split("");
+      // Give first letter as free hint for smooth classroom play
+      state.builderGuess = chars.map((ch, idx) => (ch === " " ? " " : idx === 0 ? ch : ""));
+      const needed = chars.filter((ch, idx) => ch !== " " && idx !== 0);
+      const extraPool = "aeiourstlnmdcp";
+      const extras = [
+        extraPool[Math.floor(Math.random() * extraPool.length)],
+        extraPool[Math.floor(Math.random() * extraPool.length)]
+      ];
+      state.builderBank = shuffle([...needed, ...extras]).map((ch, i) => ({ id: i, ch, used: false }));
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      if (state.builderIdx >= state.builderList.length) {
+        playTone("win");
+        stage.innerHTML = `
+          <div class="card result-box">
+            <div class="result-big">🔤</div>
+            <div class="result-title">Harf Avı Bitti!</div>
+            <div class="result-sub">Tüm kelimeleri başarıyla tamamladın. Toplam puanın: <b>${state.score}</b></div>
+            <button class="btn btn-primary" onclick="startBuilder()">🔄 Tekrar Oyna</button>
+          </div>`;
+        return;
+      }
+
+      const item = state.builderList[state.builderIdx];
+      const target = item.en.toLowerCase();
+      const pct = Math.round((state.builderIdx / state.builderList.length) * 100);
+      const isComplete = state.builderGuess.every(c => c !== "");
+
+      stage.innerHTML = `
+        <div class="progress-wrap">
+          <span>Kelime ${state.builderIdx + 1} / ${state.builderList.length}</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span>Sayfa ${item.page}</span>
+        </div>
+        <div class="card">
+          <div class="quiz-prompt">
+            <div class="quiz-label">Türkçe anlamından İngilizce kelimeyi oluştur</div>
+            <div class="quiz-word" style="font-size:1.6rem;color:var(--accent)">${item.tr}</div>
+            <div class="quiz-sub">${item.pos} · 🔊 <button class="filter-pill" id="speakBuilderBtn">Dinle</button></div>
+          </div>
+          <div class="slots-wrap" id="slotsWrap">
+            ${state.builderGuess.map((ch, idx) => {
+              if (ch === " ") return `<div class="letter-slot space"></div>`;
+              const isFirst = idx === 0;
+              return `<div class="letter-slot ${ch ? 'filled' : ''} ${isFirst ? 'fixed' : ''}">${ch}</div>`;
+            }).join("")}
+          </div>
+          <div class="letter-bank" id="letterBank">
+            ${state.builderBank.map(k => `
+              <button class="bank-key" data-id="${k.id}" ${k.used || state.builderLocked ? "disabled" : ""}>${k.ch}</button>
+            `).join("")}
+          </div>
+          <div class="btn-row" style="margin-top:16px;">
+            <button class="btn" id="undoBuilderBtn" ${state.builderLocked ? "disabled" : ""}>⌫ Geri Al</button>
+            <button class="btn" id="hintBuilderBtn" ${state.builderLocked ? "disabled" : ""}>💡 Harf İpucu</button>
+            <button class="btn btn-primary" id="skipBuilderBtn">Geç →</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("speakBuilderBtn").onclick = () => speak(item.en);
+
+      document.querySelectorAll("#letterBank .bank-key").forEach(btn => {
+        btn.onclick = () => {
+          if (state.builderLocked) return;
+          const id = Number(btn.dataset.id);
+          const bankItem = state.builderBank.find(b => b.id === id);
+          const emptyIdx = state.builderGuess.findIndex(c => c === "");
+          if (emptyIdx === -1 || !bankItem || bankItem.used) return;
+          bankItem.used = true;
+          state.builderGuess[emptyIdx] = bankItem.ch;
+          checkBuilderProgress(target);
+        };
+      });
+
+      document.getElementById("undoBuilderBtn").onclick = () => {
+        for (let i = state.builderGuess.length - 1; i > 0; i--) {
+          if (state.builderGuess[i] !== "" && state.builderGuess[i] !== " ") {
+            const ch = state.builderGuess[i];
+            state.builderGuess[i] = "";
+            const usedKey = state.builderBank.find(b => b.used && b.ch === ch);
+            if (usedKey) usedKey.used = false;
+            renderBuilder();
+            break;
+          }
+        }
+      };
+
+      document.getElementById("hintBuilderBtn").onclick = () => {
+        const emptyIdx = state.builderGuess.findIndex(c => c === "");
+        if (emptyIdx === -1) return;
+        const neededChar = target[emptyIdx];
+        const bankItem = state.builderBank.find(b => !b.used && b.ch === neededChar);
+        if (bankItem) bankItem.used = true;
+        state.builderGuess[emptyIdx] = neededChar;
+        checkBuilderProgress(target);
+      };
+
+      document.getElementById("skipBuilderBtn").onclick = () => {
+        resetCombo();
+        state.builderIdx += 1;
+        prepareBuilderWord();
+      };
+    }
+
+    function checkBuilderProgress(target) {
+      const filledAll = state.builderGuess.every(c => c !== "");
+      if (!filledAll) {
+        renderBuilder();
+        return;
+      }
+      const attempt = state.builderGuess.join("");
+      if (attempt === target) {
+        state.builderLocked = true;
+        playTone("ok");
+        addScore(15);
+        speak(target);
+        renderBuilder();
+        document.querySelectorAll(".letter-slot:not(.space)").forEach(s => s.classList.add("ok"));
+        setTimeout(() => {
+          state.builderIdx += 1;
+          prepareBuilderWord();
+        }, 900);
+      } else {
+        playTone("err");
+        resetCombo();
+        renderBuilder();
+        document.querySelectorAll(".letter-slot:not(.space)").forEach(s => s.classList.add("err"));
+        setTimeout(() => {
+          // Reset wrong attempt keeping first letter
+          state.builderGuess = target.split("").map((ch, idx) => (ch === " " ? " " : idx === 0 ? ch : ""));
+          state.builderBank.forEach(b => b.used = false);
+          renderBuilder();
+        }, 550);
+      }
+    }
+
+    // ---------- MODE 4: 45s BLITZ ----------
+    function startBlitz() {
+      clearTimers();
+      state.blitzLeft = 45;
+      state.blitzCorrectCount = 0;
+      state.blitzTotalCount = 0;
+      state.blitzRunning = true;
+      nextBlitzQuestion();
+      state.blitzTimer = setInterval(() => {
+        state.blitzLeft -= 1;
+        const timerEl = document.getElementById("blitzTimerEl");
+        if (timerEl) timerEl.textContent = `⏱️ ${state.blitzLeft} sn`;
+        if (state.blitzLeft <= 0) {
+          clearTimers();
+          renderBlitzEnd();
+        }
+      }, 1000);
+    }
+
+    function nextBlitzQuestion() {
+      const pool = getPool();
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const isTrue = Math.random() < 0.5;
+      let shownTr = item.tr;
+      if (!isTrue) {
+        const other = WORDS.filter(w => w.en !== item.en);
+        shownTr = other[Math.floor(Math.random() * other.length)].tr;
+      }
+      state.blitzCurrent = { item, shownTr, isTrue };
+      renderBlitz();
+    }
+
+    function renderBlitz() {
+      if (!state.blitzRunning) return;
+      const { item, shownTr } = state.blitzCurrent;
+      stage.innerHTML = `
+        <div class="card">
+          <div class="blitz-timer" id="blitzTimerEl">⏱️ ${state.blitzLeft} sn</div>
+          <div class="blitz-box">
+            <div class="blitz-en">${item.en}</div>
+            <div class="blitz-eq">↕</div>
+            <div class="blitz-tr">${shownTr}</div>
+          </div>
+          <div style="text-align:center;color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Bu eşleşme doğru mu?</div>
+          <div class="btn-row">
+            <button class="btn btn-green" style="flex:1;padding:16px;font-size:1.05rem;" onclick="answerBlitz(true)">✅ DOĞRU</button>
+            <button class="btn btn-red" style="flex:1;padding:16px;font-size:1.05rem;" onclick="answerBlitz(false)">❌ YANLIŞ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.answerBlitz = function(choice) {
+      if (!state.blitzRunning) return;
+      state.blitzTotalCount += 1;
+      if (choice === state.blitzCurrent.isTrue) {
+        state.blitzCorrectCount += 1;
+        playTone("ok");
+        addScore(8);
+      } else {
+        playTone("err");
+        resetCombo();
+      }
+      nextBlitzQuestion();
+    };
+
+    function renderBlitzEnd() {
+      playTone("win");
+      stage.innerHTML = `
+        <div class="card result-box">
+          <div class="result-big">⚡</div>
+          <div class="result-title">Süre Doldu!</div>
+          <div class="result-sub">45 saniyede <b>${state.blitzTotalCount}</b> sorudan <b>${state.blitzCorrectCount}</b> tanesini doğru bildin!</div>
+          <button class="btn btn-primary" onclick="startBlitz()">⚡ Tekrar Yarış</button>
+        </div>`;
+    }
+
+    // ---------- MODE 5: FLASHCARDS ----------
+    function startFlash() {
+      clearTimers();
+      state.flashList = getPool();
+      state.flashIdx = 0;
+      renderFlash();
+    }
+
+    function renderFlash() {
+      const item = state.flashList[state.flashIdx];
+      stage.innerHTML = `
+        <div class="progress-wrap">
+          <span>Kart ${state.flashIdx + 1} / ${state.flashList.length}</span>
+          <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(((state.flashIdx + 1) / state.flashList.length)*100)}%"></div></div>
+          <span>Sayfa ${item.page}</span>
+        </div>
+        <div class="card flash-card" id="flashCard">
+          <div class="flash-top">
+            <span class="tag">Sayfa ${item.page}</span>
+            <span class="tag pos">${item.pos}</span>
+          </div>
+          <div>
+            <div class="flash-word">${item.en}</div>
+            <div class="flash-pron">[ ${item.pron} ]</div>
+          </div>
+          <div class="flash-meaning">
+            <div class="flash-tr">${item.tr}</div>
+            <div class="flash-ex">${item.example}</div>
+            <div class="flash-ex-tr">${item.exampleTr}</div>
+          </div>
+          <div class="flash-hint">👆 Anlamını görmek için karta dokun</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="prevFlashBtn">← Önceki</button>
+          <button class="btn btn-primary" id="speakFlashBtn">🔊 Telaffuz</button>
+          <button class="btn" id="nextFlashBtn">Sonraki →</button>
+        </div>
+      `;
+
+      document.getElementById("flashCard").onclick = (e) => {
+        e.currentTarget.classList.toggle("flipped");
+      };
+      document.getElementById("speakFlashBtn").onclick = () => speak(item.en);
+      document.getElementById("prevFlashBtn").onclick = () => {
+        state.flashIdx = (state.flashIdx - 1 + state.flashList.length) % state.flashList.length;
+        renderFlash();
+      };
+      document.getElementById("nextFlashBtn").onclick = () => {
+        state.flashIdx = (state.flashIdx + 1) % state.flashList.length;
+        renderFlash();
+      };
+    }
+
+    // ---------- NAVIGATION & CONTROLS ----------
+    function launchMode() {
+      if (state.mode === "quiz") startQuiz();
+      else if (state.mode === "match") startMatch();
+      else if (state.mode === "builder") startBuilder();
+      else if (state.mode === "blitz") startBlitz();
+      else if (state.mode === "flash") startFlash();
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        launchMode();
+      };
+    });
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        launchMode();
+      };
+    });
+
+    soundBtn.onclick = () => {
+      state.sound = !state.sound;
+      soundBtn.textContent = state.sound ? "🔊" : "🔇";
+    };
+
+    fsBtn.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    };
+
+    // Init
+    launchMode();
+  </script>
+</body>
+</html>
