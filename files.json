@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:03:33.770546+00:00",
+  "generatedAt": "2026-12-21T09:08:38.046167+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -304,14 +304,6 @@
           "modifiedAt": "2026-12-21T08:59:16+03:00"
         },
         {
-          "name": "9_sinif_theme3_sayfa56_kelimeler.pdf",
-          "path": "dosyalar/9-sinif/9_sinif_theme3_sayfa56_kelimeler.pdf",
-          "folder": "",
-          "ext": ".pdf",
-          "size": 73101,
-          "modifiedAt": "2026-12-21T09:02:59.003311+00:00"
-        },
-        {
           "name": "9_sinif_tymm_sinav_hazirlik.pdf",
           "path": "dosyalar/9-sinif/9_sinif_tymm_sinav_hazirlik.pdf",
           "folder": "",
@@ -436,6 +428,14 @@
           "ext": ".pdf",
           "size": 78020,
           "modifiedAt": "2026-12-16T09:46:54+03:00"
+        },
+        {
+          "name": "10_sinif_theme3_sayfa56_kelimeler.pdf",
+          "path": "dosyalar/10-sinif/10_sinif_theme3_sayfa56_kelimeler.pdf",
+          "folder": "",
+          "ext": ".pdf",
+          "size": 615102,
+          "modifiedAt": "2026-12-21T09:08:32.417802+00:00"
         }
       ]
     },
