@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>9. Sınıf İngilizce · Sayfa 56 Kelime Oyunu</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-bg: rgba(168, 85, 247, 0.16);
+      --orange: #fb923c;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
+      color: var(--text);
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .app {
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+      gap: 12px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-stat {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    /* Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .view.active { display: flex; }
+
+    /* Home Hero */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "📱";
+      position: absolute;
+      right: 12px;
+      bottom: -8px;
+      font-size: 4.2rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 1.32rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    .progress-bar-wrap {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.35);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .progress-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fef08a;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Category Filter */
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    /* Mode Grid */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .mode-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+
+    .mode-card:active { transform: scale(0.98); }
+    .mode-card:hover { border-color: var(--primary); }
+
+    .mode-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .mode-info { flex: 1; }
+    .mode-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+    .mode-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .mode-arrow {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Sub-header inside games */
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back-btn {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .back-btn:active { transform: scale(0.96); }
+
+    .game-meta {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Flashcard */
+    .flash-wrap {
+      perspective: 1000px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 290px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped { transform: rotateY(180deg); }
+
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: linear-gradient(160deg, #1e293b 0%, #273549 100%);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .flash-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #172554 0%, #1e293b 100%);
+      border-color: var(--primary);
+    }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--primary);
+    }
+
+    .flash-word {
+      font-size: 1.9rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .flash-tr {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .flash-example {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 10px 12px;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .speak-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.15);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .flash-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      min-height: 52px;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+    .action-btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-amber { background: var(--accent); color: #0f172a; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    /* Quiz */
+    .question-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .q-type {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-prompt {
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.12s;
+    }
+
+    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #bbf7d0;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+
+    .feedback-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feedback-banner.show { display: flex; }
+    .feedback-banner.ok { background: var(--green-bg); border: 1px solid var(--green); color: #bbf7d0; }
+    .feedback-banner.err { background: var(--red-bg); border: 1px solid var(--red); color: #fecaca; }
+
+    /* Matching Game */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-tile {
+      min-height: 62px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .match-tile.selected {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.2);
+      transform: scale(1.02);
+    }
+
+    .match-tile.matched {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #86efac;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .match-tile.shake {
+      border-color: var(--red);
+      background: var(--red-bg);
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Sort / Categorize */
+    .sort-card {
+      background: linear-gradient(160deg, #1e293b 0%, #273549 100%);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .sort-word {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .sort-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sort-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .sort-choice {
+      min-height: 82px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sort-choice:active { transform: scale(0.97); }
+    .sort-choice.app-btn { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+    .sort-choice.per-btn { border-color: #c084fc; background: rgba(192, 132, 252, 0.12); }
+
+    /* Fill in the blank */
+    .sentence-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 96px;
+      padding: 2px 10px;
+      margin: 0 3px;
+      border-bottom: 3px solid var(--primary);
+      color: var(--accent);
+      font-weight: 800;
+      text-align: center;
+      background: rgba(56, 189, 248, 0.1);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .word-chip {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .word-chip:active { transform: scale(0.95); }
+    .word-chip.correct { background: var(--green-bg); border-color: var(--green); color: #bbf7d0; }
+    .word-chip.wrong { background: var(--red-bg); border-color: var(--red); color: #fecaca; }
+
+    /* Result Summary */
+    .result-card {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-emoji { font-size: 3.2rem; }
+    .result-title { font-size: 1.4rem; font-weight: 900; }
+    .result-score { font-size: 1.05rem; color: var(--accent); font-weight: 800; }
+
+    .mistake-list {
+      text-align: left;
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .mistake-item {
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 6px;
+    }
+    .mistake-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Word list modal/drawer */
+    .word-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wl-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wl-en { font-weight: 800; font-size: 0.98rem; color: #fff; }
+    .wl-tr { font-size: 0.86rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .wl-speak {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">9. Sınıf · Sayfa 56</div>
+        <div class="brand-sub">Faces Behind the Fair · Kelime Oyunu</div>
+      </div>
+      <div class="top-actions">
+        <div class="pill-stat" title="Toplam Puan">⭐ <span id="totalScore">0</span></div>
+        <button class="icon-btn" id="soundToggle" title="Ses Efektleri">🔊</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="view active">
+      <section class="hero">
+        <span class="hero-badge">Theme 3 · Personal Life</span>
+        <h1>Sayfa 56 Kelime Pratiği</h1>
+        <p>Telefondan hızlıca tekrar et, sesli dinle, eşleştir ve puan topla!</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="masteredBar"></div>
+        </div>
+        <div class="progress-caption">
+          <span>Öğrenilen Kelime</span>
+          <span id="masteredText">0 / 42</span>
+        </div>
+      </section>
+
+      <div class="cat-scroll" id="categoryFilter">
+        <button class="cat-chip active" data-cat="all">Tümü (42)</button>
+        <button class="cat-chip" data-cat="appearance">Dış Görünüş (13)</button>
+        <button class="cat-chip" data-cat="personality">Kişilik (16)</button>
+        <button class="cat-chip" data-cat="fair">Okul Panayırı (13)</button>
+      </div>
+
+      <section class="mode-grid">
+        <button class="mode-card" onclick="startMode('flashcards')">
+          <div class="mode-icon" style="background: rgba(56,189,248,0.16); color:#38bdf8;">🃏</div>
+          <div class="mode-info">
+            <div class="mode-title">Kelime Kartları (Dinle &amp; Öğren)</div>
+            <div class="mode-desc">Karta dokun çevir, İngilizce telaffuzunu dinle, bildiklerini işaretle.</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startMode('quiz')">
+          <div class="mode-icon" style="background: rgba(250,204,21,0.16); color:#facc15;">⚡</div>
+          <div class="mode-info">
+            <div class="mode-title">Hızlı Quiz (4 Şıklı Test)</div>
+            <div class="mode-desc">10 soruda kelimelerin Türkçesini ve İngilizcesini test et, seri yakala!</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startMode('match')">
+          <div class="mode-icon" style="background: rgba(34,197,94,0.16); color:#22c55e;">🔗</div>
+          <div class="mode-info">
+            <div class="mode-title">Kelime Eşleştirme</div>
+            <div class="mode-desc">5 İngilizce ve 5 Türkçe kartı en az hamlede eşleştir.</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startMode('sort')">
+          <div class="mode-icon" style="background: rgba(168,85,247,0.16); color:#c084fc;">🗂️</div>
+          <div class="mode-info">
+            <div class="mode-title">Görünüş mü, Kişilik mi?</div>
+            <div class="mode-desc">Gelen kelimenin Dış Görünüş mü yoksa Kişilik özelliği mi olduğunu seç.</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startMode('fill')">
+          <div class="mode-icon" style="background: rgba(251,146,60,0.16); color:#fb923c;">✍️</div>
+          <div class="mode-info">
+            <div class="mode-title">Cümle Tamamlama</div>
+            <div class="mode-desc">Sayfa 56 cümlelerindeki boşluklara doğru kelimeyi dokunarak yerleştir.</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+
+        <button class="mode-card" onclick="startMode('list')">
+          <div class="mode-icon" style="background: rgba(148,163,184,0.16); color:#cbd5e1;">📖</div>
+          <div class="mode-info">
+            <div class="mode-title">Tüm Kelime Listesi</div>
+            <div class="mode-desc">Tüm kelimeleri alt alta gör, tek dokunuşla telaffuzunu dinle.</div>
+          </div>
+          <div class="mode-arrow">›</div>
+        </button>
+      </section>
+    </main>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="flashCounter">1 / 42</div>
+      </div>
+
+      <div class="flash-wrap">
+        <div class="flashcard" id="flashcardEl" onclick="flipCard()">
+          <div class="flash-face">
+            <span class="cat-tag" id="fcCat">Dış Görünüş</span>
+            <div class="flash-word" id="fcWord">medium-height</div>
+            <button class="speak-btn" onclick="event.stopPropagation(); speakCurrentCard()">🔊 Dinle</button>
+            <div class="flash-hint">Türkçesini görmek için karta dokun</div>
+          </div>
+          <div class="flash-face flash-back">
+            <span class="cat-tag" id="fcCatBack">Türkçesi</span>
+            <div class="flash-tr" id="fcTr">orta boylu</div>
+            <div class="flash-example" id="fcExample">I am medium-height and slim.</div>
+            <div class="flash-hint">Geri çevirmek için dokun</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="action-btn btn-ghost" onclick="nextFlashcard(false)">↻ Tekrar Et</button>
+        <button class="action-btn btn-green" onclick="nextFlashcard(true)">✓ Biliyorum</button>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="quizMeta">Soru 1/10 · 🔥 0</div>
+      </div>
+
+      <div id="quizBody" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="question-box">
+          <div class="q-type" id="quizType">İngilizce → Türkçe</div>
+          <div class="q-prompt" id="quizPrompt">generous</div>
+          <button class="speak-btn" id="quizSpeakBtn" onclick="speakQuizWord()">🔊 Telaffuz</button>
+        </div>
+
+        <div class="options-list" id="quizOptions"></div>
+
+        <div class="feedback-banner" id="quizFeedback">
+          <span id="quizFeedbackText"></span>
+          <button class="action-btn btn-primary" style="min-height:40px; padding:6px 14px;" onclick="nextQuizQuestion()">Sonraki →</button>
+        </div>
+      </div>
+
+      <div id="quizResult" style="display:none;"></div>
+    </section>
+
+    <!-- MATCH VIEW -->
+    <section id="view-match" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="matchMeta">Tur 1 · Hamle: 0</div>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--muted); text-align:center;">
+        Soldan bir İngilizce, sağdan Türkçe karşılığını seç.
+      </p>
+
+      <div class="match-grid" id="matchGrid">
+        <div class="match-col" id="matchLeft"></div>
+        <div class="match-col" id="matchRight"></div>
+      </div>
+
+      <div id="matchResult" style="display:none;"></div>
+    </section>
+
+    <!-- SORT VIEW -->
+    <section id="view-sort" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="sortMeta">1 / 12 · ⭐ 0</div>
+      </div>
+
+      <div id="sortBody" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sort-card">
+          <span class="cat-tag" style="margin-bottom:10px; display:inline-block;">Kategori Seç</span>
+          <div class="sort-word" id="sortWord">shy</div>
+          <div class="sort-sub" id="sortHint">(utangaç)</div>
+        </div>
+
+        <div class="sort-btns">
+          <button class="sort-choice app-btn" onclick="answerSort('appearance')">
+            <span style="font-size:1.6rem;">🧍</span>
+            <span>Dış Görünüş<br><small style="color:var(--muted); font-weight:600;">Physical Appearance</small></span>
+          </button>
+          <button class="sort-choice per-btn" onclick="answerSort('personality')">
+            <span style="font-size:1.6rem;">🧠</span>
+            <span>Kişilik<br><small style="color:var(--muted); font-weight:600;">Personality</small></span>
+          </button>
+        </div>
+
+        <div class="feedback-banner" id="sortFeedback">
+          <span id="sortFeedbackText"></span>
+        </div>
+      </div>
+
+      <div id="sortResult" style="display:none;"></div>
+    </section>
+
+    <!-- FILL VIEW -->
+    <section id="view-fill" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="fillMeta">1 / 10</div>
+      </div>
+
+      <div id="fillBody" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="sentence-box" id="fillSentence"></div>
+        <div style="font-size:0.84rem; color:var(--muted); text-align:center;" id="fillHintTr"></div>
+        <div class="chip-bank" id="fillBank"></div>
+        <div class="feedback-banner" id="fillFeedback">
+          <span id="fillFeedbackText"></span>
+          <button class="action-btn btn-primary" style="min-height:40px; padding:6px 14px;" onclick="nextFill()">Sonraki →</button>
+        </div>
+      </div>
+
+      <div id="fillResult" style="display:none;"></div>
+    </section>
+
+    <!-- LIST VIEW -->
+    <section id="view-list" class="view">
+      <div class="game-head">
+        <button class="back-btn" onclick="goHome()">← Ana Menü</button>
+        <div class="game-meta" id="listCount">42 Kelime</div>
+      </div>
+      <div class="word-list-box" id="wordListContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const WORDS = [
+      // A. Physical Appearance (13)
+      { id: "medium-height", en: "medium-height", tr: "orta boylu", cat: "appearance", ex: "I am medium-height and slim." },
+      { id: "well-built", en: "well-built", tr: "yapılı, atletik", cat: "appearance", ex: "He goes to the gym and looks well-built." },
+      { id: "slim", en: "slim", tr: "ince, zayıf", cat: "appearance", ex: "She is tall and slim." },
+      { id: "plump", en: "plump", tr: "balık etli, toplu", cat: "appearance", ex: "She isn't slim; she is a bit plump." },
+      { id: "middle-aged", en: "middle-aged", tr: "orta yaşlı", cat: "appearance", ex: "Mr Johnson is our middle-aged principal." },
+      { id: "brunette", en: "brunette", tr: "esmer, koyu saçlı", cat: "appearance", ex: "Maya is a brunette with brown eyes." },
+      { id: "blond", en: "blond", tr: "sarışın", cat: "appearance", ex: "Leo has fair skin and blond hair." },
+      { id: "curly-hair", en: "curly hair", tr: "kıvırcık saç", cat: "appearance", ex: "She has long curly hair." },
+      { id: "straight-hair", en: "straight hair", tr: "düz saç", cat: "appearance", ex: "Liam has short, straight black hair." },
+      { id: "fair-skin", en: "fair skin", tr: "açık / beyaz ten", cat: "appearance", ex: "Leo has fair skin and blue eyes." },
+      { id: "tan-skin", en: "tan skin", tr: "bronz ten", cat: "appearance", ex: "After summer holiday, he has tan skin." },
+      { id: "pale-skin", en: "pale skin", tr: "soluk / açık ten", cat: "appearance", ex: "She looks tired with her pale skin." },
+      { id: "colourful-clothes", en: "colourful clothes", tr: "renkli kıyafetler", cat: "appearance", ex: "She always wears colourful clothes." },
+
+      // B. Personality Traits (16)
+      { id: "brave", en: "brave", tr: "cesur", cat: "personality", ex: "A firefighter must be very brave." },
+      { id: "confident", en: "confident", tr: "özgüvenli", cat: "personality", ex: "You are confident; you believe in yourself!" },
+      { id: "honest", en: "honest", tr: "dürüst", cat: "personality", ex: "An honest person always tells the truth." },
+      { id: "kind-polite", en: "kind / polite", tr: "nazik / kibar", cat: "personality", ex: "Everyone likes Olivia because she is kind and polite." },
+      { id: "friendly", en: "friendly", tr: "arkadaş canlısı", cat: "personality", ex: "Ms Lee is actually very friendly." },
+      { id: "cheerful", en: "cheerful", tr: "neşeli", cat: "personality", ex: "She is always smiling and cheerful." },
+      { id: "calm-peaceful", en: "calm / peaceful", tr: "sakin / huzurlu", cat: "personality", ex: "Mr Johnson always seems calm even when things get chaotic." },
+      { id: "smart-clever", en: "smart / clever", tr: "zeki, akıllı", cat: "personality", ex: "Sophie is very smart and creative." },
+      { id: "generous", en: "generous", tr: "cömert", cat: "personality", ex: "Ms Lee is generous; she shares useful materials." },
+      { id: "gentle", en: "gentle", tr: "yumuşak, nazik", cat: "personality", ex: "Olivia handles problems in a gentle way." },
+      { id: "serious", en: "serious", tr: "ciddi", cat: "personality", ex: "Ms Lee looks serious at first." },
+      { id: "shy", en: "shy", tr: "utangaç", cat: "personality", ex: "Sophie is shy and quiet." },
+      { id: "careless", en: "careless", tr: "dikkatsiz", cat: "personality", ex: "Don't be careless with your keys; you always lose them!" },
+      { id: "moody", en: "moody", tr: "huysuz, karamsar", cat: "personality", ex: "He is sometimes moody and gets angry easily." },
+      { id: "forgetful", en: "forgetful", tr: "unutkan", cat: "personality", ex: "Liam needs reminders because he is a bit forgetful." },
+      { id: "rude", en: "rude", tr: "kaba, saygısız", cat: "personality", ex: "Olivia never behaves in a rude way." },
+
+      // C. Faces Behind the Fair (13)
+      { id: "annual-school-fair", en: "annual school fair", tr: "yıllık okul panayırı", cat: "fair", ex: "Students are preparing for the annual school fair." },
+      { id: "principal", en: "principal", tr: "okul müdürü", cat: "fair", ex: "Our principal supports all student clubs." },
+      { id: "librarian", en: "librarian", tr: "kütüphaneci", cat: "fair", ex: "Ms Lee is the school librarian." },
+      { id: "class-president", en: "class president", tr: "sınıf başkanı", cat: "fair", ex: "Olivia is the class president." },
+      { id: "chaotic", en: "chaotic", tr: "karmaşık, düzensiz", cat: "fair", ex: "Things get chaotic before the fair starts." },
+      { id: "worried", en: "worried", tr: "endişeli", cat: "fair", ex: "Don't be worried; everything will be fine." },
+      { id: "go-unnoticed", en: "go unnoticed", tr: "fark edilmemek", cat: "fair", ex: "Sophie is quiet, so she can sometimes go unnoticed." },
+      { id: "creativity", en: "creativity", tr: "yaratıcılık", cat: "fair", ex: "Her art exhibit shows great creativity." },
+      { id: "attention-to-detail", en: "attention to detail", tr: "detaylara dikkat", cat: "fair", ex: "Great design requires attention to detail." },
+      { id: "reminder", en: "reminder", tr: "hatırlatıcı", cat: "fair", ex: "I set a reminder on my phone." },
+      { id: "stay-on-task", en: "stay on task", tr: "göreve odaklanmak", cat: "fair", ex: "Liam needs reminders to stay on task." },
+      { id: "share-materials", en: "share materials", tr: "malzeme paylaşmak", cat: "fair", ex: "Good friends share materials in class." },
+      { id: "feel-connected", en: "feel connected", tr: "bağlı hissetmek", cat: "fair", ex: "The school fair helps students feel connected." }
+    ];
+
+    const FILL_SENTENCES = [
+      { before: "Maya is a ", after: " with dark hair and brown eyes.", answer: "brunette", tr: "Maya koyu saçlı ve kahverengi gözlü bir esmerdir." },
+      { before: "Mr Johnson always seems ", after: " even when things get chaotic.", answer: "calm", tr: "Bay Johnson işler karmaşıklaştığında bile her zaman sakin görünür." },
+      { before: "Liam often needs reminders because he is a bit ", after: ".", answer: "forgetful", tr: "Liam biraz unutkan olduğu için sık sık hatırlatıcıya ihtiyaç duyar." },
+      { before: "Ms Lee is very ", after: "; she shares useful materials with students.", answer: "generous", tr: "Bayan Lee çok cömerttir; öğrencilerle faydalı malzemeler paylaşır." },
+      { before: "He has short, ", after: " black hair (not curly).", answer: "straight", tr: "Kısa, düz siyah saçları var (kıvırcık değil)." },
+      { before: "She isn't slim; she is a bit ", after: " and wears colourful clothes.", answer: "plump", tr: "İnce değil; biraz toplu ve renkli kıyafetler giyer." },
+      { before: "You are very ", after: "; you always believe in yourself!", answer: "confident", tr: "Çok özgüvenlisin; her zaman kendine inanırsın!" },
+      { before: "Don't be ", after: " with your keys; you always lose them!", answer: "careless", tr: "Anahtarların konusunda dikkatsiz olma; hep kaybediyorsun!" },
+      { before: "Sophie is shy and quiet, so she can sometimes ", after: ".", answer: "go unnoticed", tr: "Sophie utangaç ve sessizdir, bu yüzden bazen fark edilmeyebilir." },
+      { before: "A firefighter saves people from fire. He or she must be ", after: ".", answer: "brave", tr: "Bir itfaiyeci insanları yangından kurtarır. Cesur olmalıdır." }
+    ];
+
+    const CAT_LABELS = {
+      appearance: "Dış Görünüş",
+      personality: "Kişilik",
+      fair: "Okul Panayırı"
+    };
+
+    // State
+    let activeCat = "all";
+    let soundOn = true;
+    let totalScore = Number(localStorage.getItem("s56_score") || 0);
+    let masteredIds = new Set(JSON.parse(localStorage.getItem("s56_mastered") || "[]"));
+
+    // Audio context for crisp mobile feedback
+    let audioCtx = null;
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === "ok") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "err") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "win") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/\s*\/\s*/g, ", ");
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = "en-GB";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addScore(pts) {
+      totalScore += pts;
+      localStorage.setItem("s56_score", String(totalScore));
+      document.getElementById("totalScore").textContent = totalScore;
+    }
+
+    function updateProgressUI() {
+      document.getElementById("totalScore").textContent = totalScore;
+      const count = masteredIds.size;
+      const total = WORDS.length;
+      document.getElementById("masteredText").textContent = `${count} / ${total}`;
+      document.getElementById("masteredBar").style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function getFilteredWords() {
+      if (activeCat === "all") return [...WORDS];
+      return WORDS.filter(w => w.cat === activeCat);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Navigation
+    function showView(id) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      updateProgressUI();
+      showView("view-home");
+    }
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+    });
+
+    document.getElementById("categoryFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-chip");
+      if (!btn) return;
+      document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+    });
+
+    function startMode(mode) {
+      if (mode === "flashcards") initFlashcards();
+      else if (mode === "quiz") initQuiz();
+      else if (mode === "match") initMatch();
+      else if (mode === "sort") initSort();
+      else if (mode === "fill") initFill();
+      else if (mode === "list") initList();
+    }
+
+    /* ============ 1. FLASHCARDS ============ */
+    let fcDeck = [];
+    let fcIdx = 0;
+
+    function initFlashcards() {
+      fcDeck = shuffle(getFilteredWords());
+      fcIdx = 0;
+      renderFlashcard();
+      showView("view-flashcards");
+    }
+
+    function renderFlashcard() {
+      const item = fcDeck[fcIdx];
+      document.getElementById("flashcardEl").classList.remove("flipped");
+      document.getElementById("flashCounter").textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById("fcCat").textContent = CAT_LABELS[item.cat];
+      document.getElementById("fcWord").textContent = item.en;
+      document.getElementById("fcTr").textContent = item.tr;
+      document.getElementById("fcExample").textContent = item.ex;
+    }
+
+    function flipCard() {
+      document.getElementById("flashcardEl").classList.toggle("flipped");
+    }
+
+    function speakCurrentCard() {
+      speakText(fcDeck[fcIdx].en);
+    }
+
+    function nextFlashcard(known) {
+      const current = fcDeck[fcIdx];
+      if (known) {
+        masteredIds.add(current.id);
+        localStorage.setItem("s56_mastered", JSON.stringify([...masteredIds]));
+        addScore(5);
+        playTone("ok");
+      } else {
+        fcDeck.push(current);
+      }
+      fcIdx++;
+      if (fcIdx >= fcDeck.length) {
+        fcIdx = 0;
+        fcDeck = shuffle(getFilteredWords());
+      }
+      renderFlashcard();
+    }
+
+    /* ============ 2. QUIZ ============ */
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizStreak = 0;
+    let quizMistakes = [];
+
+    function initQuiz() {
+      const pool = shuffle(getFilteredWords());
+      const count = Math.min(10, pool.length);
+      quizQuestions = pool.slice(0, count).map((w, i) => {
+        const enToTr = i % 2 === 0;
+        const distractors = shuffle(WORDS.filter(x => x.id !== w.id)).slice(0, 3);
+        const options = shuffle([w, ...distractors]);
+        return { word: w, enToTr, options };
+      });
+      quizIdx = 0;
+      quizCorrect = 0;
+      quizStreak = 0;
+      quizMistakes = [];
+      document.getElementById("quizBody").style.display = "flex";
+      document.getElementById("quizResult").style.display = "none";
+      renderQuizQuestion();
+      showView("view-quiz");
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizIdx];
+      document.getElementById("quizMeta").textContent = `Soru ${quizIdx + 1}/${quizQuestions.length} · 🔥 ${quizStreak}`;
+      document.getElementById("quizType").textContent = q.enToTr ? "İngilizce → Türkçe" : "Türkçe → İngilizce";
+      document.getElementById("quizPrompt").textContent = q.enToTr ? q.word.en : q.word.tr;
+      document.getElementById("quizSpeakBtn").style.display = q.enToTr ? "inline-block" : "none";
+
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback-banner";
+
+      const optContainer = document.getElementById("quizOptions");
+      optContainer.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span>${q.enToTr ? opt.tr : opt.en}</span>`;
+        btn.onclick = () => selectQuizOption(btn, opt);
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function speakQuizWord() {
+      speakText(quizQuestions[quizIdx].word.en);
+    }
+
+    function selectQuizOption(clickedBtn, selectedOpt) {
+      const q = quizQuestions[quizIdx];
+      const allBtns = document.querySelectorAll("#quizOptions .opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quizFeedback");
+      const fbText = document.getElementById("quizFeedbackText");
+
+      if (selectedOpt.id === q.word.id) {
+        clickedBtn.classList.add("correct");
+        quizCorrect++;
+        quizStreak++;
+        addScore(10 + quizStreak * 2);
+        masteredIds.add(q.word.id);
+        localStorage.setItem("s56_mastered", JSON.stringify([...masteredIds]));
+        playTone("ok");
+        fb.className = "feedback-banner show ok";
+        fbText.textContent = `Harika! +${10 + quizStreak * 2} puan`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        quizStreak = 0;
+        quizMistakes.push(q.word);
+        playTone("err");
+        allBtns.forEach((b, idx) => {
+          if (q.options[idx].id === q.word.id) b.classList.add("correct");
+        });
+        fb.className = "feedback-banner show err";
+        fbText.textContent = `Doğrusu: ${q.enToTr ? q.word.tr : q.word.en}`;
+      }
+    }
+
+    function nextQuizQuestion() {
+      quizIdx++;
+      if (quizIdx >= quizQuestions.length) {
+        showQuizResult();
+      } else {
+        renderQuizQuestion();
+      }
+    }
+
+    function showQuizResult() {
+      playTone("win");
+      document.getElementById("quizBody").style.display = "none";
+      const res = document.getElementById("quizResult");
+      res.style.display = "block";
+      const mistakeHtml = quizMistakes.length
+        ? `<div class="mistake-list">${quizMistakes.map(m => `<div class="mistake-item"><strong>${m.en}</strong><span>${m.tr}</span></div>`).join("")}</div>`
+        : `<p style="color:#86efac; font-weight:700;">Hiç hata yapmadın, süpersin! 🎉</p>`;
+
+      res.innerHTML = `
+        <div class="result-card">
+          <div class="result-emoji">${quizCorrect >= 8 ? "🏆" : "👏"}</div>
+          <div class="result-title">Quiz Tamamlandı!</div>
+          <div class="result-score">${quizCorrect} / ${quizQuestions.length} Doğru</div>
+          ${mistakeHtml}
+          <div class="btn-row" style="margin-top:6px;">
+            <button class="action-btn btn-ghost" onclick="goHome()">Ana Menü</button>
+            <button class="action-btn btn-primary" onclick="initQuiz()">Tekrar Oyna</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ============ 3. MATCHING ============ */
+    let matchRound = 1;
+    let matchMoves = 0;
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchSolved = 0;
+    let matchPairCount = 5;
+
+    function initMatch() {
+      matchRound = 1;
+      matchMoves = 0;
+      startMatchRound();
+      showView("view-match");
+    }
+
+    function startMatchRound() {
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchSolved = 0;
+      document.getElementById("matchGrid").style.display = "grid";
+      document.getElementById("matchResult").style.display = "none";
+      document.getElementById("matchMeta").textContent = `Tur ${matchRound} · Hamle: ${matchMoves}`;
+
+      const items = shuffle(getFilteredWords()).slice(0, matchPairCount);
+      const leftItems = shuffle(items);
+      const rightItems = shuffle(items);
+
+      const leftCol = document.getElementById("matchLeft");
+      const rightCol = document.getElementById("matchRight");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      leftItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-tile";
+        btn.textContent = item.en;
+        btn.dataset.id = item.id;
+        btn.onclick = () => selectMatch("left", btn);
+        leftCol.appendChild(btn);
+      });
+
+      rightItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "match-tile";
+        btn.textContent = item.tr;
+        btn.dataset.id = item.id;
+        btn.onclick = () => selectMatch("right", btn);
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function selectMatch(side, btn) {
+      if (btn.classList.contains("matched")) return;
+      if (side === "left") {
+        if (matchSelectedLeft) matchSelectedLeft.classList.remove("selected");
+        matchSelectedLeft = btn;
+        btn.classList.add("selected");
+        speakText(btn.textContent);
+      } else {
+        if (matchSelectedRight) matchSelectedRight.classList.remove("selected");
+        matchSelectedRight = btn;
+        btn.classList.add("selected");
+      }
+
+      if (matchSelectedLeft && matchSelectedRight) {
+        matchMoves++;
+        document.getElementById("matchMeta").textContent = `Tur ${matchRound} · Hamle: ${matchMoves}`;
+        const l = matchSelectedLeft;
+        const r = matchSelectedRight;
+        matchSelectedLeft = null;
+        matchSelectedRight = null;
+
+        if (l.dataset.id === r.dataset.id) {
+          l.classList.remove("selected");
+          r.classList.remove("selected");
+          l.classList.add("matched");
+          r.classList.add("matched");
+          matchSolved++;
+          addScore(10);
+          playTone("ok");
+          if (matchSolved === matchPairCount) {
+            setTimeout(() => {
+              playTone("win");
+              document.getElementById("matchGrid").style.display = "none";
+              const res = document.getElementById("matchResult");
+              res.style.display = "block";
+              res.innerHTML = `
+                <div class="result-card">
+                  <div class="result-emoji">🎯</div>
+                  <div class="result-title">Eşleştirme Tamam!</div>
+                  <div class="result-score">${matchMoves} hamlede bitirdin</div>
+                  <div class="btn-row">
+                    <button class="action-btn btn-ghost" onclick="goHome()">Ana Menü</button>
+                    <button class="action-btn btn-primary" onclick="matchRound++; startMatchRound()">Yeni Tur</button>
+                  </div>
+                </div>
+              `;
+            }, 350);
+          }
+        } else {
+          l.classList.add("shake");
+          r.classList.add("shake");
+          playTone("err");
+          setTimeout(() => {
+            l.classList.remove("selected", "shake");
+            r.classList.remove("selected", "shake");
+          }, 350);
+        }
+      }
+    }
+
+    /* ============ 4. SORT (APPEARANCE vs PERSONALITY) ============ */
+    let sortPool = [];
+    let sortIdx = 0;
+    let sortScore = 0;
+    let sortLocked = false;
+
+    function initSort() {
+      const appAndPer = WORDS.filter(w => w.cat === "appearance" || w.cat === "personality");
+      sortPool = shuffle(appAndPer).slice(0, 12);
+      sortIdx = 0;
+      sortScore = 0;
+      sortLocked = false;
+      document.getElementById("sortBody").style.display = "flex";
+      document.getElementById("sortResult").style.display = "none";
+      renderSort();
+      showView("view-sort");
+    }
+
+    function renderSort() {
+      const item = sortPool[sortIdx];
+      document.getElementById("sortMeta").textContent = `${sortIdx + 1} / ${sortPool.length} · ⭐ ${sortScore}`;
+      document.getElementById("sortWord").textContent = item.en;
+      document.getElementById("sortHint").textContent = `(${item.tr})`;
+      document.getElementById("sortFeedback").className = "feedback-banner";
+      sortLocked = false;
+    }
+
+    function answerSort(choice) {
+      if (sortLocked) return;
+      sortLocked = true;
+      const item = sortPool[sortIdx];
+      const fb = document.getElementById("sortFeedback");
+      const fbText = document.getElementById("sortFeedbackText");
+
+      if (choice === item.cat) {
+        sortScore++;
+        addScore(8);
+        playTone("ok");
+        fb.className = "feedback-banner show ok";
+        fbText.textContent = `Doğru! "${item.en}" → ${CAT_LABELS[item.cat]}`;
+      } else {
+        playTone("err");
+        fb.className = "feedback-banner show err";
+        fbText.textContent = `Yanlış! "${item.en}" → ${CAT_LABELS[item.cat]}`;
+      }
+
+      setTimeout(() => {
+        sortIdx++;
+        if (sortIdx >= sortPool.length) {
+          playTone("win");
+          document.getElementById("sortBody").style.display = "none";
+          const res = document.getElementById("sortResult");
+          res.style.display = "block";
+          res.innerHTML = `
+            <div class="result-card">
+              <div class="result-emoji">🗂️</div>
+              <div class="result-title">Sınıflandırma Bitti!</div>
+              <div class="result-score">${sortScore} / ${sortPool.length} Doğru</div>
+              <div class="btn-row">
+                <button class="action-btn btn-ghost" onclick="goHome()">Ana Menü</button>
+                <button class="action-btn btn-primary" onclick="initSort()">Tekrar Oyna</button>
+              </div>
+            </div>
+          `;
+        } else {
+          renderSort();
+        }
+      }, 900);
+    }
+
+    /* ============ 5. FILL IN THE BLANK ============ */
+    let fillPool = [];
+    let fillIdx = 0;
+    let fillCorrect = 0;
+
+    function initFill() {
+      fillPool = shuffle(FILL_SENTENCES);
+      fillIdx = 0;
+      fillCorrect = 0;
+      document.getElementById("fillBody").style.display = "flex";
+      document.getElementById("fillResult").style.display = "none";
+      renderFill();
+      showView("view-fill");
+    }
+
+    function renderFill() {
+      const item = fillPool[fillIdx];
+      document.getElementById("fillMeta").textContent = `${fillIdx + 1} / ${fillPool.length}`;
+      document.getElementById("fillSentence").innerHTML = `${item.before}<span class="blank-slot" id="blankSlot">_____</span>${item.after}`;
+      document.getElementById("fillHintTr").textContent = `İpucu: ${item.tr}`;
+      document.getElementById("fillFeedback").className = "feedback-banner";
+
+      const allAnswers = FILL_SENTENCES.map(x => x.answer).filter(a => a !== item.answer);
+      const choices = shuffle([item.answer, ...shuffle(allAnswers).slice(0, 3)]);
+
+      const bank = document.getElementById("fillBank");
+      bank.innerHTML = "";
+      choices.forEach(word => {
+        const btn = document.createElement("button");
+        btn.className = "word-chip";
+        btn.textContent = word;
+        btn.onclick = () => chooseFill(btn, word);
+        bank.appendChild(btn);
+      });
+    }
+
+    function chooseFill(btn, word) {
+      const item = fillPool[fillIdx];
+      document.querySelectorAll("#fillBank .word-chip").forEach(b => b.disabled = true);
+      document.getElementById("blankSlot").textContent = word;
+
+      const fb = document.getElementById("fillFeedback");
+      const fbText = document.getElementById("fillFeedbackText");
+
+      if (word === item.answer) {
+        btn.classList.add("correct");
+        fillCorrect++;
+        addScore(12);
+        playTone("ok");
+        fb.className = "feedback-banner show ok";
+        fbText.textContent = "Doğru tamamladın! +12 puan";
+      } else {
+        btn.classList.add("wrong");
+        playTone("err");
+        document.querySelectorAll("#fillBank .word-chip").forEach(b => {
+          if (b.textContent === item.answer) b.classList.add("correct");
+        });
+        document.getElementById("blankSlot").textContent = item.answer;
+        fb.className = "feedback-banner show err";
+        fbText.textContent = `Doğru kelime: ${item.answer}`;
+      }
+    }
+
+    function nextFill() {
+      fillIdx++;
+      if (fillIdx >= fillPool.length) {
+        playTone("win");
+        document.getElementById("fillBody").style.display = "none";
+        const res = document.getElementById("fillResult");
+        res.style.display = "block";
+        res.innerHTML = `
+          <div class="result-card">
+            <div class="result-emoji">✍️</div>
+            <div class="result-title">Cümleler Tamamlandı!</div>
+            <div class="result-score">${fillCorrect} / ${fillPool.length} Doğru</div>
+            <div class="btn-row">
+              <button class="action-btn btn-ghost" onclick="goHome()">Ana Menü</button>
+              <button class="action-btn btn-primary" onclick="initFill()">Tekrar Oyna</button>
+            </div>
+          </div>
+        `;
+      } else {
+        renderFill();
+      }
+    }
+
+    /* ============ 6. WORD LIST ============ */
+    function initList() {
+      const list = getFilteredWords();
+      document.getElementById("listCount").textContent = `${list.length} Kelime`;
+      const container = document.getElementById("wordListContainer");
+      container.innerHTML = "";
+      list.forEach(w => {
+        const div = document.createElement("div");
+        div.className = "wl-item";
+        div.innerHTML = `
+          <div>
+            <div class="wl-en">${w.en}</div>
+            <div class="wl-tr">${w.tr} · <span style="color:var(--muted); font-weight:500;">${CAT_LABELS[w.cat]}</span></div>
+          </div>
+          <button class="wl-speak" title="Dinle">🔊</button>
+        `;
+        div.querySelector(".wl-speak").onclick = () => speakText(w.en);
+        container.appendChild(div);
+      });
+      showView("view-list");
+    }
+
+    // Init
+    updateProgressUI();
+  </script>
+</body>
+</html>

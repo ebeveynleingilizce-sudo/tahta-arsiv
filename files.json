@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:38:49.293312+00:00",
+  "generatedAt": "2026-12-21T06:52:12.130430+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -288,6 +288,14 @@
       "label": "9. Sınıf",
       "files": [
         {
+          "name": "9_sinif_sayfa_56_kelime_oyunu.html",
+          "path": "dosyalar/9-sinif/9_sinif_sayfa_56_kelime_oyunu.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 55438,
+          "modifiedAt": "2026-12-21T06:52:09.080760+00:00"
+        },
+        {
           "name": "9_sinif_sayfa_56_kelime_ve_alistirma_2_sayfa.pdf",
           "path": "dosyalar/9-sinif/9_sinif_sayfa_56_kelime_ve_alistirma_2_sayfa.pdf",
           "folder": "",
@@ -349,7 +357,7 @@
           "folder": "",
           "ext": ".pdf",
           "size": 175141,
-          "modifiedAt": "2026-12-21T06:38:24.089483+00:00"
+          "modifiedAt": "2026-12-21T09:38:55+03:00"
         },
         {
           "name": "unit3_onemli_kelimeler.pdf",
