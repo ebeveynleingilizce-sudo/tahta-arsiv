@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf İngilizce · Theme 3 Sayfa 57–60</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h1 { font-size: clamp(20px, 2.5vw, 27px); font-weight: 800; color: #fff; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    .actions, .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tabs { margin-bottom: 18px; }
+
+    .btn, .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn:hover, .tab-btn:hover { border-color: var(--primary); }
+    .btn-primary, .tab-btn.active { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+
+    .page-panel { display: none; flex-direction: column; gap: 18px; }
+    .page-panel.active { display: flex; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-tag {
+      background: var(--primary);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .sec-title { font-size: 16px; font-weight: 700; color: #e2e8f0; }
+
+    .q-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .q-block:last-child { margin-bottom: 0; }
+    .q-text { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+
+    .ans-box {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      color: #86efac;
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .ans-box.show { display: block; }
+    .hint { font-size: 13px; color: var(--muted); font-style: italic; }
+
+    .mc-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }
+    .mc-opt {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .mc-opt.correct { background: var(--green-bg); border-color: var(--green); color: #86efac; font-weight: 700; }
+    .mc-opt.wrong { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table.clean th, table.clean td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    table.clean th { background: #173b50; color: #fff; width: 32%; font-size: 14px; }
+    table.clean td { background: var(--surface-2); font-size: 14.5px; cursor: pointer; }
+
+    .reading-box {
+      background: #132033;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .reading-box h3 { color: var(--primary); margin-bottom: 8px; font-size: 17px; }
+    .reading-box p { margin-bottom: 8px; }
+    .reading-box p:last-child { margin-bottom: 0; }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wb-chip {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .fill-blank {
+      display: inline-block;
+      min-width: 120px;
+      padding: 1px 8px;
+      border-bottom: 2px dashed var(--primary);
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .fill-blank.revealed {
+      border-bottom-color: var(--green);
+      color: #86efac;
+      background: var(--green-bg);
+      border-radius: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <span class="badge">10. Sınıf İngilizce · Theme 3</span>
+        <h1>Sayfa 57–60 · Etkinlikler ve Cevap Anahtarı</h1>
+        <p class="sub">Personal Life & Well-Being · Akıllı tahta etkileşimli görünüm</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="toggleAll()">Tüm Cevapları Göster / Gizle</button>
+        <button class="btn" onclick="resetAll()">Sıfırla</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('p57', this)">Sayfa 57</button>
+      <button class="tab-btn" onclick="showTab('p58', this)">Sayfa 58</button>
+      <button class="tab-btn" onclick="showTab('p59', this)">Sayfa 59</button>
+      <button class="tab-btn" onclick="showTab('p60', this)">Sayfa 60</button>
+      <button class="tab-btn" onclick="showTab('all', this)">Tüm Sayfalar</button>
+    </div>
+
+    <!-- SAYFA 57 -->
+    <div class="page-panel active" id="p57">
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 57 · e (6–7)</span>
+          <div class="sec-title">Multiple Choice (Digital Story 3)</div>
+        </div>
+        <div class="q-block">
+          <div class="q-text">6. What does Ms Jones emphasise?</div>
+          <div class="mc-opts" data-ans="0">
+            <button class="mc-opt" onclick="pickMC(this, 0)">A) Take care of his health</button>
+            <button class="mc-opt" onclick="pickMC(this, 1)">B) Ignore the illness</button>
+            <button class="mc-opt" onclick="pickMC(this, 2)">C) Practise all day</button>
+            <button class="mc-opt" onclick="pickMC(this, 3)">D) Call the teacher</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-text">7. What is Asya's speech about?</div>
+          <div class="mc-opts" data-ans="2">
+            <button class="mc-opt" onclick="pickMC(this, 0)">A) Spending more time online</button>
+            <button class="mc-opt" onclick="pickMC(this, 1)">B) Fashion trends</button>
+            <button class="mc-opt" onclick="pickMC(this, 2)">C) Digital detox and sustainability</button>
+            <button class="mc-opt" onclick="pickMC(this, 3)">D) Winning competitions</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 57 · f & g</span>
+          <div class="sec-title">Ask and Answer Questions (Cevabı görmek için soruya tıklayın)</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">1. What should Harry do when he has a fever?</div>
+          <div class="ans-box">He should stay in bed and rest.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">2. How does Harry feel compared to yesterday?</div>
+          <div class="ans-box">He feels worse than yesterday.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">3. When are they meeting at school?</div>
+          <div class="ans-box">They are meeting at school at five.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">4. What will Harry wear at the concert?</div>
+          <div class="ans-box">He will wear a plain black suit.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">5. How is this year's design different from last year's?</div>
+          <div class="ans-box">This year's design is brighter than last year's.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">6. What will they have shown by the end of the night?</div>
+          <div class="ans-box">They will have shown their courageous spirit.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">g) What do you usually do to recover when you are ill? (Örnek)</div>
+          <div class="ans-box">I usually drink plenty of fluids and get plenty of rest to recover when I am ill.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 57 · Pronunciation (c, d, e)</span>
+          <div class="sec-title">Put the words in the correct category</div>
+        </div>
+        <div class="word-bank">
+          <span class="wb-chip">banana</span><span class="wb-chip">forehead</span><span class="wb-chip">hat</span><span class="wb-chip">malaria</span>
+          <span class="wb-chip">bed</span><span class="wb-chip">girl</span><span class="wb-chip">jacket</span><span class="wb-chip">neck</span>
+          <span class="wb-chip">flu</span><span class="wb-chip">gloves</span><span class="wb-chip">judge</span><span class="wb-chip">pocket</span>
+          <span class="wb-chip">foot</span><span class="wb-chip">hand</span><span class="wb-chip">knee</span><span class="wb-chip">teeth</span>
+        </div>
+        <table class="clean">
+          <tr><th>breathe</th><td onclick="toggleCell(this, 'teeth, knee')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>chest</th><td onclick="toggleCell(this, 'neck, bed')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>problem</th><td onclick="toggleCell(this, 'banana, malaria')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>finger</th><td onclick="toggleCell(this, 'flu, foot')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>go</th><td onclick="toggleCell(this, 'gloves, girl')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>hair</th><td onclick="toggleCell(this, 'hat, hand')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>job</th><td onclick="toggleCell(this, 'jacket, judge')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>chickenpox</th><td onclick="toggleCell(this, 'forehead, pocket')"><span class="hint">Tıklayın...</span></td></tr>
+        </table>
+      </section>
+    </div>
+
+    <!-- SAYFA 58 -->
+    <div class="page-panel" id="p58">
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 58 · a</span>
+          <div class="sec-title">Complete the text with the suitable words or phrases (One is extra)</div>
+        </div>
+        <div class="word-bank">
+          <span class="wb-chip">denim (extra)</span>
+          <span class="wb-chip">eco-friendly</span>
+          <span class="wb-chip">floral hairband</span>
+          <span class="wb-chip">digital detox</span>
+          <span class="wb-chip">smart casual</span>
+          <span class="wb-chip">stylish</span>
+        </div>
+        <div class="reading-box">
+          Emily is fixing her <span class="fill-blank" data-word="floral hairband" onclick="toggleBlank(this)">1. ____</span> because she is getting ready for the concert.
+          Harry thinks that the recycled and soft shades make the hall look <span class="fill-blank" data-word="stylish" onclick="toggleBlank(this)">2. ____</span> and
+          <span class="fill-blank" data-word="eco-friendly" onclick="toggleBlank(this)">3. ____</span>. Their friend Asya's speech is about
+          <span class="fill-blank" data-word="digital detox" onclick="toggleBlank(this)">4. ____</span> and taking care of mental health.
+          Emily tells Harry that his jacket looks very <span class="fill-blank" data-word="smart casual" onclick="toggleBlank(this)">5. ____</span>.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 58 · b</span>
+          <div class="sec-title">Match the photos (1–6) to the illnesses (One is extra: backache)</div>
+        </div>
+        <div class="grid-2">
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 1 (Boğazını tutan kadın)</div><div class="ans-box">sore throat</div></div>
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 2 (Karnını tutan kadın)</div><div class="ans-box">stomach ache</div></div>
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 3 (Çiçekler arasında hapşıran adam)</div><div class="ans-box">allergy</div></div>
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 4 (Kulağını tutan kadın)</div><div class="ans-box">earache</div></div>
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 5 (Mendil ve kupayla hasta adam)</div><div class="ans-box">flu</div></div>
+          <div class="q-block" onclick="toggleAns(this)"><div class="q-text">Fotoğraf 6 (Yanağını/dişini tutan adam)</div><div class="ans-box">toothache</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 58 · c (Okuma Metni)</span>
+          <div class="sec-title">The Well-Being Day</div>
+        </div>
+        <div class="reading-box">
+          <h3>The Well-Being Day</h3>
+          <p><strong>A)</strong> Today, we are going to prepare tables for the school's Well-Being Day. While we are preparing them, Ms Thompson walks around the tables and checks our work. She always looks neat, never messy. She is a very patient teacher. Some students get a bit impatient while preparing their tasks.</p>
+          <p><strong>B)</strong> At the <em>Health</em> table, Zehra, in her striped blouse and soft cotton vest. She looks stylish, elegant, and classy. She is talking about illnesses such as diabetes, allergy, measles, malaria, COVID and chickenpox.</p>
+          <p><strong>C)</strong> At the <em>Youth Emergency Safety</em> table, George explains what to do when someone starts vomiting. He gives advice about taking a painkiller and seeing a doctor if necessary. He says it is important to stay calm in an emergency. His friend Pam gives additional safety advice and speaks with a confident attitude.</p>
+          <p><strong>D)</strong> Pam stands beside George in her denim jacket. She shows the chart that tells students how to follow safe and simple daily routines such as washing their hands and drinking enough water. She also talks about the early signs of illnesses such as a dry tongue, fever, red lips and cough.</p>
+          <p><strong>E)</strong> At the <em>Fashion</em> table, Caroline and Aylin display bow ties, handbags, gloves, and beanies in simple or complex designs. Designers make them from different fabrics, such as patterned, plain, vintage, cotton, or synthetic materials. They plan to sell these items to support the school health programme.</p>
+          <p><strong>F)</strong> Finally, at the <em>Confident Me</em> table, Ms Thompson asks students to write a short paragraph about themselves. They need to use the words ambitious, courageous, and compassionate in their paragraphs. She gives clues to help them understand these words: ambitious people have strong goals, compassionate or caring people think about others' feelings, and courageous people are brave in difficult situations.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- SAYFA 59 -->
+    <div class="page-panel" id="p59">
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 59 · f</span>
+          <div class="sec-title">Find the clues / meanings of the words</div>
+        </div>
+        <table class="clean">
+          <tr><th>e.g. elegant</th><td onclick="toggleCell(this, 'stylish and classy')">stylish and classy</td></tr>
+          <tr><th>fascinating</th><td onclick="toggleCell(this, 'interesting')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>challenging</th><td onclick="toggleCell(this, 'enjoyable')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>essential</th><td onclick="toggleCell(this, 'extremely important')"><span class="hint">Tıklayın...</span></td></tr>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 59 · c, h, k</span>
+          <div class="sec-title">Örnek Cevaplar (Görmek için tıklayın)</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">c / d) Skimming Prediction</div>
+          <div class="ans-box">We can skim the text quickly to see if our predictions about the topic are correct.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">h) Sentences about health, well-being or fashion</div>
+          <div class="ans-box">We should eat healthy food, drink enough water and exercise regularly to maintain our well-being.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">k) Short paragraph about yourself</div>
+          <div class="ans-box">I am an ambitious and courageous person who always tries to learn new things and achieve my goals.</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SAYFA 60 -->
+    <div class="page-panel" id="p60">
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 60 · a & b</span>
+          <div class="sec-title">Language Awareness — Reading Text & Best Title</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">a) Look at the photos and discuss what the text is about.</div>
+          <div class="ans-box">Idea: The text is probably about fashion, eco-friendly clothing choices, or how to reuse/upcycle old clothes.</div>
+        </div>
+        <div class="q-block">
+          <div class="q-text">b) Read the text quickly and circle the best title.</div>
+          <div class="mc-opts" data-ans="0">
+            <button class="mc-opt" onclick="pickMC(this, 0)">1. Carol's Sustainable Fashion Ideas</button>
+            <button class="mc-opt" onclick="pickMC(this, 1)">2. A School Fashion Club</button>
+            <button class="mc-opt" onclick="pickMC(this, 2)">3. Shopping Habits of Carol</button>
+            <button class="mc-opt" onclick="pickMC(this, 3)">4. Carol's Fashion Accessories</button>
+          </div>
+        </div>
+        <div class="reading-box" style="margin-top: 12px;">
+          <h3>Carol's Sustainable Fashion Ideas</h3>
+          <p>Carol is a courageous and compassionate teenager. She cares about social connection, self-care and sustainability in fashion. She believes fashion can support confidence and help young people express their personality. Carol could design simple outfits using basic materials. With her creativity, she could create stylish combinations with simple clothes and accessories. She believes sustainable fashion is better than fast fashion because it is more environmentally friendly. Carol is more ambitious than many students in her school. This Friday, she is meeting her friends from the fashion club to talk about personal style. The club starts next week, and the first meeting takes place on Monday afternoon in the school hall. During the meeting, she is going to present her ideas about sustainable clothing. Carol has a trendy style and usually prefers smart casual clothes.</p>
+          <p>Her outfits are as neat as her mother's and she always looks well-dressed and classy. For the club meeting, she is wearing a plain cotton T-shirt with checked trousers. She is adding accessories like a leather belt, a watch, a bracelet, a necklace, a hat, a hairband, a backpack or earrings to complete her look. She also likes floral or patterned fabrics. She also likes her mother's vintage clothes, but her style is not the same as her mother's. They are alike in their interest in sustainable fashion. Next Saturday, the fashion club meets again and the members are discussing sustainable fashion ideas. Carol believes students should think further about sustainability and build social connection. The students feel inspired by her interesting ideas. By the end of the year, students will have learnt more about sustainable fashion.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 60 · c</span>
+          <div class="sec-title">Read the text carefully and answer the questions</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">1. What could Carol create with basic clothes?</div>
+          <div class="ans-box">She could create stylish combinations with basic clothes and accessories.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">2. What is Carol wearing for the meeting?</div>
+          <div class="ans-box">She is wearing a plain cotton T-shirt with checked trousers.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">3. When does the fashion club meet again?</div>
+          <div class="ans-box">The fashion club meets again next Saturday.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">4. How is Carol's style different from her mother's?</div>
+          <div class="ans-box">Carol's style is not the same as her mother's vintage style.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">5. What is Carol presenting at the meeting next week?</div>
+          <div class="ans-box">She is presenting her ideas about sustainable clothing.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Sayfa 60 · f</span>
+          <div class="sec-title">Watch Digital Story 3. Find and write three similar sentences</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">1. Benzer cümle (as ... as)</div>
+          <div class="ans-box">Emily's designs are as elegant as clothes from a fashion magazine.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">2. Benzer cümle (comparative)</div>
+          <div class="ans-box">Harry feels more confident than before because he is healthy again.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">3. Benzer cümle (the same as)</div>
+          <div class="ans-box">Emily and Asya's ideas are the same as Ms Jones's ideas about well-being.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let allShown = false;
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".page-panel").forEach(p => {
+        p.classList.toggle("active", id === "all" || p.id === id);
+      });
+    }
+
+    function toggleAns(el) {
+      const box = el.querySelector(".ans-box");
+      if (box) box.classList.toggle("show");
+    }
+
+    function pickMC(btn, idx) {
+      const wrap = btn.parentElement;
+      const ans = Number(wrap.dataset.ans);
+      wrap.querySelectorAll(".mc-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(idx === ans ? "correct" : "wrong");
+    }
+
+    function toggleCell(td, text) {
+      if (td.dataset.open === "1") {
+        td.innerHTML = `<span class="hint">Tıklayın...</span>`;
+        td.dataset.open = "0";
+      } else {
+        td.innerHTML = `<strong style="color:#86efac">${text}</strong>`;
+        td.dataset.open = "1";
+      }
+    }
+
+    function toggleBlank(el) {
+      if (el.classList.contains("revealed")) {
+        el.classList.remove("revealed");
+        el.textContent = el.dataset.orig || "____";
+      } else {
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        el.classList.add("revealed");
+        el.textContent = el.dataset.word;
+      }
+    }
+
+    function toggleAll() {
+      allShown = !allShown;
+      document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+      document.querySelectorAll(".mc-opts").forEach(wrap => {
+        const ans = Number(wrap.dataset.ans);
+        wrap.querySelectorAll(".mc-opt").forEach((b, i) => {
+          b.classList.remove("correct", "wrong");
+          if (allShown && i === ans) b.classList.add("correct");
+        });
+      });
+      document.querySelectorAll("table.clean td").forEach(td => {
+        const onclick = td.getAttribute("onclick") || "";
+        const m = onclick.match(/toggleCell\(this,\s*'([^']+)'\)/);
+        if (m) {
+          if (allShown) {
+            td.innerHTML = `<strong style="color:#86efac">${m[1]}</strong>`;
+            td.dataset.open = "1";
+          } else {
+            td.innerHTML = `<span class="hint">Tıklayın...</span>`;
+            td.dataset.open = "0";
+          }
+        }
+      });
+      document.querySelectorAll(".fill-blank").forEach(el => {
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        if (allShown) {
+          el.classList.add("revealed");
+          el.textContent = el.dataset.word;
+        } else {
+          el.classList.remove("revealed");
+          el.textContent = el.dataset.orig;
+        }
+      });
+    }
+
+    function resetAll() {
+      allShown = true;
+      toggleAll();
+    }
+  </script>
+</body>
+</html>
