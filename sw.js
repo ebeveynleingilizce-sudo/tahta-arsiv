@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'tahta-arsiv-shell-v3';
+const SHELL_CACHE = 'tahta-arsiv-shell-v4';
 const MATERIAL_CACHE = 'tahta-arsiv-materials-v1';
 const RAW_BASE = 'https://raw.githubusercontent.com/ebeveynleingilizce-sudo/tahta-arsiv/main';
 const MIME_TYPES = {

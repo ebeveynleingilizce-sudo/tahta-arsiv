@@ -150,7 +150,7 @@ async function loadIndex(forceRefresh = false) {
   try {
     state.index = await fetchNewestIndex(forceRefresh);
     if ('caches' in window) {
-      caches.open('tahta-arsiv-shell-v3').then((cache) => {
+      caches.open('tahta-arsiv-shell-v4').then((cache) => {
         const blob = new Blob([JSON.stringify(state.index)], { type: 'application/json' });
         cache.put('./files.json', new Response(blob, { status: 200, headers: { 'Content-Type': 'application/json' } }));
       }).catch(() => {});
@@ -351,9 +351,16 @@ function renderSearch(query) {
   els.searchEmpty.classList.toggle('hidden', matches.length > 0);
 }
 
+function buildMaterialUrl(file) {
+  const base = `./${encodePath(file.path)}`;
+  const ver = file.modifiedAt ? encodeURIComponent(file.modifiedAt) : (file.size || '');
+  return ver ? `${base}?v=${ver}` : base;
+}
+
 function createFileCard(file, showGrade) {
   const info = getFileTypeInfo(file.ext);
-  const url = `./${encodePath(file.path)}`;
+  const url = buildMaterialUrl(file);
+  const cleanUrl = `./${encodePath(file.path)}`;
 
   const card = document.createElement('div');
   card.className = 'file-card';
@@ -371,7 +378,7 @@ function createFileCard(file, showGrade) {
     </div>
     <div class="file-actions">
       <button class="btn btn-primary open-btn" type="button">Aç</button>
-      <a class="btn btn-ghost" href="${url}" download>İndir</a>
+      <a class="btn btn-ghost" href="${cleanUrl}" download>İndir</a>
     </div>
   `;
 
@@ -396,8 +403,9 @@ function openPreview(file, info, url) {
 
   if (info.type === 'pdf' || info.type === 'html') {
     const iframe = document.createElement('iframe');
-    iframe.src = url;
+    iframe.src = info.type === 'pdf' ? `${url}#toolbar=0&navpanes=0&view=FitH` : url;
     iframe.title = file.name;
+    iframe.allow = 'fullscreen';
     els.modalBody.appendChild(iframe);
   } else if (info.type === 'image') {
     const img = document.createElement('img');

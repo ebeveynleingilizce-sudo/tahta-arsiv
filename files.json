@@ -1,10 +1,18 @@
 {
-  "generatedAt": "2026-12-18T08:34:44.369501+00:00",
+  "generatedAt": "2026-12-21T05:51:34.649250+00:00",
   "grades": [
     {
       "id": "6-sinif",
       "label": "6. Sınıf",
       "files": [
+        {
+          "name": "6. Sınıf İngilizce 1. Ünite - School Life Vocabulary Sheet.pdf",
+          "path": "dosyalar/6-sinif/6. Sınıf İngilizce 1. Ünite - School Life Vocabulary Sheet.pdf",
+          "folder": "",
+          "ext": ".pdf",
+          "size": 173636,
+          "modifiedAt": "2026-09-22T08:23:40+00:00"
+        },
         {
           "name": "6. sınıf Temel Kelime Listesi - Theme 4 Family Life.pdf",
           "path": "dosyalar/6-sinif/6. sınıf Temel Kelime Listesi - Theme 4 Family Life.pdf",
@@ -215,7 +223,7 @@
           "folder": "",
           "ext": ".html",
           "size": 5780,
-          "modifiedAt": "2026-12-18T08:34:20.064411+00:00"
+          "modifiedAt": "2026-12-18T11:34:44+03:00"
         },
         {
           "name": "8_sinif_ingilizce_1_2_3_unite_defter_notlari.pdf",
@@ -247,7 +255,7 @@
           "folder": "",
           "ext": ".html",
           "size": 3657,
-          "modifiedAt": "2026-12-18T08:31:25.227071+00:00"
+          "modifiedAt": "2026-12-18T11:34:44+03:00"
         },
         {
           "name": "8_sinif_unit_4_5_pronunciation.html",
@@ -279,14 +287,6 @@
       "id": "9-sinif",
       "label": "9. Sınıf",
       "files": [
-        {
-          "name": "9_sinif_tymm_sinav_hazirlik (1).pdf",
-          "path": "dosyalar/9-sinif/9_sinif_tymm_sinav_hazirlik (1).pdf",
-          "folder": "",
-          "ext": ".pdf",
-          "size": 72315,
-          "modifiedAt": "2026-12-16T09:46:54+03:00"
-        },
         {
           "name": "9_sinif_tymm_sinav_hazirlik.pdf",
           "path": "dosyalar/9-sinif/9_sinif_tymm_sinav_hazirlik.pdf",
@@ -350,6 +350,38 @@
           "ext": ".html",
           "size": 7071,
           "modifiedAt": "2026-12-16T09:46:54+03:00"
+        },
+        {
+          "name": "9_sinif_sayfa_52.html",
+          "path": "dosyalar/9-sinif/Ders Kitabı/9_sinif_sayfa_52.html",
+          "folder": "Ders Kitabı",
+          "ext": ".html",
+          "size": 346873,
+          "modifiedAt": "2026-12-20T07:09:38.412898+00:00"
+        },
+        {
+          "name": "9_sinif_sayfa_56.html",
+          "path": "dosyalar/9-sinif/Ders Kitabı/9_sinif_sayfa_56.html",
+          "folder": "Ders Kitabı",
+          "ext": ".html",
+          "size": 411421,
+          "modifiedAt": "2026-12-20T07:09:39.930634+00:00"
+        },
+        {
+          "name": "9_sinif_sayfa_57.html",
+          "path": "dosyalar/9-sinif/Ders Kitabı/9_sinif_sayfa_57.html",
+          "folder": "Ders Kitabı",
+          "ext": ".html",
+          "size": 281311,
+          "modifiedAt": "2026-12-21T05:50:43.079304+00:00"
+        },
+        {
+          "name": "9_sinif_sayfa_58.html",
+          "path": "dosyalar/9-sinif/Ders Kitabı/9_sinif_sayfa_58.html",
+          "folder": "Ders Kitabı",
+          "ext": ".html",
+          "size": 272449,
+          "modifiedAt": "2026-12-21T05:51:27.501258+00:00"
         }
       ]
     },
