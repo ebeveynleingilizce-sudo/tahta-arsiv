@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:35:44.140834+00:00",
+  "generatedAt": "2026-12-21T07:42:27.961788+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -479,7 +479,7 @@
           "folder": "",
           "ext": ".html",
           "size": 4955,
-          "modifiedAt": "2026-12-21T07:35:30.593384+00:00"
+          "modifiedAt": "2026-12-21T10:35:45+03:00"
         },
         {
           "name": "12_sinif_sayfa_41_42_kelime_oyunu.html",
@@ -488,6 +488,14 @@
           "ext": ".html",
           "size": 46297,
           "modifiedAt": "2026-12-21T10:35:15+03:00"
+        },
+        {
+          "name": "12_sinif_sayfa_41_42_worksheet.pdf",
+          "path": "dosyalar/12-sinif/12_sinif_sayfa_41_42_worksheet.pdf",
+          "folder": "",
+          "ext": ".pdf",
+          "size": 120050,
+          "modifiedAt": "2026-12-21T07:42:20.973207+00:00"
         }
       ]
     }
