@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:08:38.046167+00:00",
+  "generatedAt": "2026-12-21T09:13:04.302023+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -430,12 +430,28 @@
           "modifiedAt": "2026-12-16T09:46:54+03:00"
         },
         {
+          "name": "10_sinif_sayfa_56_etkinlik_ve_cevaplar.html",
+          "path": "dosyalar/10-sinif/10_sinif_sayfa_56_etkinlik_ve_cevaplar.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 17280,
+          "modifiedAt": "2026-12-21T09:11:55.074750+00:00"
+        },
+        {
+          "name": "10_sinif_sayfa_56_etkinlik_ve_cevaplar.pdf",
+          "path": "dosyalar/10-sinif/10_sinif_sayfa_56_etkinlik_ve_cevaplar.pdf",
+          "folder": "",
+          "ext": ".pdf",
+          "size": 1161472,
+          "modifiedAt": "2026-12-21T09:12:49.067320+00:00"
+        },
+        {
           "name": "10_sinif_theme3_sayfa56_kelimeler.pdf",
           "path": "dosyalar/10-sinif/10_sinif_theme3_sayfa56_kelimeler.pdf",
           "folder": "",
           "ext": ".pdf",
           "size": 615102,
-          "modifiedAt": "2026-12-21T09:08:32.417802+00:00"
+          "modifiedAt": "2026-12-21T12:08:51+03:00"
         }
       ]
     },

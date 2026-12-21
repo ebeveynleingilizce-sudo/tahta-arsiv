@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf İngilizce · Theme 3 Sayfa 56 (Digital Story 3)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .title-group .badge {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .title-group h1 {
+      font-size: clamp(20px, 2.6vw, 28px);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .title-group p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-primary { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+    .btn-green { background: #15803d; border-color: var(--green); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #0f172a;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Section A: Words grid */
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .word-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip .box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .word-chip.checked {
+      background: var(--green-bg);
+      border-color: var(--green);
+    }
+
+    .word-chip.checked .box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    /* Section B: True / False / NM */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tf-text {
+      flex: 1 1 240px;
+      font-size: 15px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill-btn.selected-correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #86efac;
+    }
+
+    .pill-btn.selected-wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    /* Section C: Categories */
+    .cat-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .cat-table th, .cat-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .cat-table tr:last-child th, .cat-table tr:last-child td { border-bottom: none; }
+
+    .cat-table th {
+      width: 36%;
+      background: #173b50;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cat-table td {
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
+    .cat-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hidden-answer {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    /* Section D: Ordering */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .order-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .order-badge.revealed {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #86efac;
+    }
+
+    /* Section E: Multiple Choice */
+    .mc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .mc-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .mc-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #f1f5f9;
+    }
+
+    .mc-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mc-opt {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mc-opt:hover { border-color: var(--primary); }
+    .mc-opt.correct { background: var(--green-bg); border-color: var(--green); color: #86efac; font-weight: 700; }
+    .mc-opt.wrong { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <span class="badge">10. Sınıf İngilizce · Theme 3</span>
+        <h1>Sayfa 56 · Listening / Watching (Digital Story 3)</h1>
+        <p>Akıllı tahta etkileşimli etkinlik ve cevap anahtarı</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="toggleAllAnswers()">Tüm Cevapları Göster / Gizle</button>
+        <button class="btn" onclick="resetAll()">Sıfırla</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Section A -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <div class="sec-letter">a</div>
+          <div class="sec-title">Watch <em>Digital Story 3</em> and tick (✓) the words that are mentioned in <em>Digital Story 3</em>.</div>
+        </div>
+        <div class="words-grid" id="secA"></div>
+      </section>
+
+      <!-- Section B -->
+      <section class="card">
+        <div class="sec-head">
+          <div class="sec-letter">b</div>
+          <div class="sec-title">Watch <em>Digital Story 3</em> again. Write True (T), False (F), or Not Mentioned (NM).</div>
+        </div>
+        <div class="tf-list" id="secB"></div>
+      </section>
+
+      <!-- Section D -->
+      <section class="card">
+        <div class="sec-head">
+          <div class="sec-letter">d</div>
+          <div class="sec-title">Put the events below in the correct order while watching <em>Digital Story 3</em>.</div>
+        </div>
+        <div class="order-list" id="secD"></div>
+      </section>
+
+      <!-- Section C -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <div class="sec-letter">c</div>
+          <div class="sec-title">Watch <em>Digital Story 3</em> again and write words or phrases for each category below. (Görmek için satıra tıklayın)</div>
+        </div>
+        <table class="cat-table" id="secC"></table>
+      </section>
+
+      <!-- Section E -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <div class="sec-letter">e</div>
+          <div class="sec-title">Read the questions carefully about <em>Digital Story 3</em> and circle the correct option.</div>
+        </div>
+        <div class="mc-list" id="secE"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const wordsA = [
+      "1. measles", "2. dizzy", "3. fever", "4. empathy", "5. global citizenship",
+      "6. self-care", "7. vintage", "8. compassionate", "9. leather", "10. bow tie"
+    ];
+
+    const itemsB = [
+      { q: "1. Harry says he has a painful sore throat and a headache.", ans: "T" },
+      { q: "2. Ms Jones believes Harry has measles.", ans: "NM" },
+      { q: "3. Emily decorates the stage with cotton and denim fabrics.", ans: "T" },
+      { q: "4. Harry returns to school the same day he becomes ill.", ans: "F" },
+      { q: "5. The concert begins at seven next Friday.", ans: "T" },
+      { q: "6. Harry's father takes him to the hospital because of an emergency.", ans: "NM" }
+    ];
+
+    const catsC = [
+      { label: "Body Parts / Illnesses / Diseases", words: ["forehead", "tongue", "lips", "throat"] },
+      { label: "Fashion Preferences", words: ["stylish", "classy", "smart casual"] },
+      { label: "Human Nature / Human Well-Being", words: ["empathy", "happiness", "digital detox", "sustainability"] }
+    ];
+
+    const itemsD = [
+      { letter: "a", text: "The concert starts, and they perform happily together.", order: 6 },
+      { letter: "b", text: "His mum takes care of him and gives him tea with lemon and honey.", order: 2 },
+      { letter: "c", text: "Emily and Asya call him to talk about the concert and well-being.", order: 3 },
+      { letter: "d", text: "On Friday, they meet in the school hall and prepare for the concert.", order: 5 },
+      { letter: "e", text: "After a few days, Harry feels better and starts practising the piano again.", order: 4 },
+      { letter: "f", text: "Harry feels ill and stays in bed.", order: 1 }
+    ];
+
+    const itemsE = [
+      { q: "1. Which symptom does Harry mention?", opts: ["A) A toothache", "B) A cut on his hand", "C) A sore throat", "D) A broken leg"], ans: 2 },
+      { q: "2. What advice does Ms Jones give Harry?", opts: ["A) Practise more", "B) Rest properly", "C) Go to school", "D) Decorate the stage"], ans: 1 },
+      { q: "3. Why are Asya and Emily calling Harry?", opts: ["A) To check his well-being", "B) To call him to school", "C) To talk about homework", "D) To plan a rehearsal"], ans: 0 },
+      { q: "4. What is Emily doing?", opts: ["A) Giving a speech", "B) Playing the piano", "C) Decorating the stage", "D) Resting at home"], ans: 2 },
+      { q: "5. Which item is part of Asya's vintage style outfit?", opts: ["A) A sports cap", "B) A floral headscarf", "C) Running shoes", "D) A school tie"], ans: 1 }
+    ];
+
+    let allShown = false;
+
+    function render() {
+      const secA = document.getElementById("secA");
+      secA.innerHTML = wordsA.map((w) => `
+        <div class="word-chip ${allShown ? 'checked' : ''}" onclick="this.classList.toggle('checked'); this.querySelector('.box').textContent = this.classList.contains('checked') ? '✓' : ''">
+          <span class="box">${allShown ? '✓' : ''}</span>
+          <span>${w}</span>
+        </div>
+      `).join("");
+
+      const secB = document.getElementById("secB");
+      secB.innerHTML = itemsB.map((item, idx) => `
+        <div class="tf-item">
+          <div class="tf-text">${item.q}</div>
+          <div class="tf-btns">
+            ${["T", "F", "NM"].map(opt => `
+              <button class="pill-btn ${allShown && opt === item.ans ? 'selected-correct' : ''}"
+                onclick="pickTF(${idx}, '${opt}', this)">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const secC = document.getElementById("secC");
+      secC.innerHTML = catsC.map((c, idx) => `
+        <tr>
+          <th>${c.label}</th>
+          <td onclick="toggleCat(${idx})">
+            <div id="cat-${idx}">
+              ${allShown
+                ? `<div class="cat-answer">${c.words.map(w => `<span class="tag">${w}</span>`).join("")}</div>`
+                : `<span class="hidden-answer">Cevapları görmek için tıklayın...</span>`
+              }
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      const secD = document.getElementById("secD");
+      secD.innerHTML = itemsD.map((item, idx) => `
+        <div class="order-item" onclick="toggleOrder(${idx}, ${item.order})">
+          <span class="order-badge ${allShown ? 'revealed' : ''}" id="ord-${idx}">${allShown ? item.order : '?'}</span>
+          <span><strong>${item.letter})</strong> ${item.text}</span>
+        </div>
+      `).join("");
+
+      const secE = document.getElementById("secE");
+      secE.innerHTML = itemsE.map((item, qIdx) => `
+        <div class="mc-item">
+          <div class="mc-q">${item.q}</div>
+          <div class="mc-opts">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="mc-opt ${allShown && oIdx === item.ans ? 'correct' : ''}"
+                onclick="pickMC(${qIdx}, ${oIdx}, this)">${opt}</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pickTF(idx, opt, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("selected-correct", "selected-wrong"));
+      if (opt === itemsB[idx].ans) {
+        btn.classList.add("selected-correct");
+      } else {
+        btn.classList.add("selected-wrong");
+      }
+    }
+
+    function toggleCat(idx) {
+      const el = document.getElementById(`cat-${idx}`);
+      if (el.querySelector(".cat-answer")) {
+        el.innerHTML = `<span class="hidden-answer">Cevapları görmek için tıklayın...</span>`;
+      } else {
+        el.innerHTML = `<div class="cat-answer">${catsC[idx].words.map(w => `<span class="tag">${w}</span>`).join("")}</div>`;
+      }
+    }
+
+    function toggleOrder(idx, order) {
+      const el = document.getElementById(`ord-${idx}`);
+      if (el.classList.contains("revealed")) {
+        el.classList.remove("revealed");
+        el.textContent = "?";
+      } else {
+        el.classList.add("revealed");
+        el.textContent = order;
+      }
+    }
+
+    function pickMC(qIdx, oIdx, btn) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll(".mc-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      if (oIdx === itemsE[qIdx].ans) {
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+      }
+    }
+
+    function toggleAllAnswers() {
+      allShown = !allShown;
+      render();
+    }
+
+    function resetAll() {
+      allShown = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
