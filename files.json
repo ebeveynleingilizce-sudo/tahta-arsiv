@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:15:44.126203+00:00",
+  "generatedAt": "2026-12-21T09:22:34.600191+00:00",
   "grades": [
     {
       "id": "6-sinif",
@@ -446,12 +446,20 @@
           "modifiedAt": "2026-12-21T12:13:05+03:00"
         },
         {
+          "name": "10_sinif_sayfa_56_kelime_oyunu.html",
+          "path": "dosyalar/10-sinif/10_sinif_sayfa_56_kelime_oyunu.html",
+          "folder": "",
+          "ext": ".html",
+          "size": 12422,
+          "modifiedAt": "2026-12-21T09:22:23.750008+00:00"
+        },
+        {
           "name": "10_sinif_sayfa_57_60_etkinlik_ve_cevaplar.html",
           "path": "dosyalar/10-sinif/10_sinif_sayfa_57_60_etkinlik_ve_cevaplar.html",
           "folder": "",
           "ext": ".html",
           "size": 27885,
-          "modifiedAt": "2026-12-21T09:13:59.389981+00:00"
+          "modifiedAt": "2026-12-21T12:15:45+03:00"
         },
         {
           "name": "10_sinif_sayfa_57_60_etkinlik_ve_cevaplar.pdf",
@@ -459,7 +467,7 @@
           "folder": "",
           "ext": ".pdf",
           "size": 1171024,
-          "modifiedAt": "2026-12-21T09:14:43.151045+00:00"
+          "modifiedAt": "2026-12-21T12:15:45+03:00"
         },
         {
           "name": "10_sinif_theme3_sayfa56_kelimeler.pdf",

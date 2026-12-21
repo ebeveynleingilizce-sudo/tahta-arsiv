@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf · Sayfa 56 Kelime Oyunu</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block; background: var(--primary-dark); color: #fff; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 4px;
+    }
+    h1 { font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; }
+    .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 14px; text-align: center; min-width: 80px;
+    }
+    .stat small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .stat strong { font-size: 18px; color: var(--accent); }
+
+    .modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .mode-btn {
+      flex: 1 1 160px; border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      font-size: 15px; font-weight: 700; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--primary-dark); border-color: var(--primary); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Quiz */
+    .quiz-word {
+      text-align: center; font-size: clamp(26px, 4vw, 38px); font-weight: 800;
+      color: var(--primary); margin: 12px 0 6px;
+    }
+    .quiz-sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .opt-btn {
+      background: var(--card-2); border: 2px solid var(--border); color: var(--text);
+      font-size: 17px; font-weight: 700; padding: 16px; border-radius: 12px; cursor: pointer; transition: 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .opt-btn.ok { background: var(--green-bg); border-color: var(--green); color: #86efac; }
+    .opt-btn.no { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+
+    /* Match */
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+    .m-card {
+      background: var(--card-2); border: 2px solid var(--border); color: var(--text);
+      padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .m-card.sel { border-color: var(--accent); background: rgba(250, 204, 21, 0.15); }
+    .m-card.done { background: var(--green-bg); border-color: var(--green); color: #86efac; opacity: 0.7; cursor: default; }
+    .m-card.err { background: var(--red-bg); border-color: var(--red); }
+
+    /* Flashcard */
+    .flash-box {
+      max-width: 520px; margin: 10px auto 18px; min-height: 210px;
+      background: var(--card-2); border: 2px solid var(--primary); border-radius: 18px;
+      display: grid; place-items: center; padding: 24px; text-align: center; cursor: pointer; user-select: none;
+    }
+    .flash-box .main { font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; color: #fff; }
+    .flash-box .hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .nav-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      padding: 10px 20px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary-dark); border-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <span class="badge">10. Sınıf İngilizce · Theme 3 Sayfa 56</span>
+        <h1>Kelime Oyunu</h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>PUAN</small><strong id="score">0</strong></div>
+        <div class="stat"><small>SERİ</small><strong id="streak">0</strong></div>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" onclick="setMode('quiz', this)">🎯 Çoktan Seçmeli</button>
+      <button class="mode-btn" onclick="setMode('match', this)">🧩 Eşleştirme</button>
+      <button class="mode-btn" onclick="setMode('flash', this)">🃏 Kelime Kartları</button>
+    </div>
+
+    <div class="panel" id="stage"></div>
+  </div>
+
+  <script>
+    const WORDS = [
+      { en: "Measles", tr: "Kızamık" },
+      { en: "Dizzy", tr: "Başı dönen" },
+      { en: "Fever", tr: "Ateş" },
+      { en: "Empathy", tr: "Empati" },
+      { en: "Global citizenship", tr: "Dünya vatandaşlığı" },
+      { en: "Self-care", tr: "Öz bakım" },
+      { en: "Vintage", tr: "Eski tarz" },
+      { en: "Compassionate", tr: "Merhametli" },
+      { en: "Leather", tr: "Deri" },
+      { en: "Bow tie", tr: "Papyon" },
+      { en: "Painful", tr: "Ağrılı" },
+      { en: "Sore throat", tr: "Boğaz ağrısı" },
+      { en: "Headache", tr: "Baş ağrısı" },
+      { en: "Decorate", tr: "Süslemek" },
+      { en: "Stage", tr: "Sahne" },
+      { en: "Cotton", tr: "Pamuk" },
+      { en: "Denim", tr: "Kot kumaşı" },
+      { en: "Fabric", tr: "Kumaş" },
+      { en: "Become ill", tr: "Hastalanmak" },
+      { en: "Emergency", tr: "Acil durum" },
+      { en: "Forehead", tr: "Alın" },
+      { en: "Tongue", tr: "Dil" },
+      { en: "Stylish", tr: "Tarz sahibi" },
+      { en: "Classy", tr: "Şık" },
+      { en: "Smart casual", tr: "Şık ve rahat giyim" },
+      { en: "Well-being", tr: "İyi olma hâli" },
+      { en: "Digital detox", tr: "Dijital detoks" },
+      { en: "Sustainability", tr: "Sürdürülebilirlik" },
+      { en: "Perform", tr: "Performans sergilemek" },
+      { en: "Take care of", tr: "İlgilenmek, bakımını yapmak" },
+      { en: "School hall", tr: "Okul salonu" },
+      { en: "Stay in bed", tr: "Yatakta kalmak" },
+      { en: "Symptom", tr: "Belirti" },
+      { en: "Toothache", tr: "Diş ağrısı" },
+      { en: "Advice", tr: "Tavsiye" },
+      { en: "Rest properly", tr: "İyice dinlenmek" },
+      { en: "Rehearsal", tr: "Prova" },
+      { en: "Give a speech", tr: "Konuşma yapmak" },
+      { en: "Outfit", tr: "Kıyafet" },
+      { en: "Floral headscarf", tr: "Çiçek desenli başörtüsü" }
+    ];
+
+    let mode = "quiz";
+    let score = 0;
+    let streak = 0;
+    let currentQ = null;
+    let lock = false;
+
+    // Match state
+    let matchPairs = [];
+    let selEn = null;
+    let selTr = null;
+    let matchedCount = 0;
+
+    // Flashcard state
+    let flashIdx = 0;
+    let flashFlipped = false;
+
+    const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+
+    function addScore(ok) {
+      if (ok) {
+        streak++;
+        score += 10 + (streak > 1 ? streak * 2 : 0);
+      } else {
+        streak = 0;
+      }
+      document.getElementById("score").textContent = score;
+      document.getElementById("streak").textContent = streak;
+    }
+
+    function setMode(m, btn) {
+      mode = m;
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    }
+
+    function nextQuiz() {
+      lock = false;
+      const pool = shuffle(WORDS);
+      currentQ = pool[0];
+      const opts = shuffle([currentQ, pool[1], pool[2], pool[3]]);
+      document.getElementById("stage").innerHTML = `
+        <div class="quiz-sub">Doğru Türkçe anlamını seçin</div>
+        <div class="quiz-word">${currentQ.en}</div>
+        <div class="quiz-sub"></div>
+        <div class="opts">
+          ${opts.map(o => `<button class="opt-btn" onclick="answerQuiz(this, '${o.tr.replace(/'/g, "\\'")}')">${o.tr}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function answerQuiz(btn, picked) {
+      if (lock) return;
+      lock = true;
+      const correct = picked === currentQ.tr;
+      addScore(correct);
+      if (correct) {
+        btn.classList.add("ok");
+      } else {
+        btn.classList.add("no");
+        document.querySelectorAll(".opt-btn").forEach(b => {
+          if (b.textContent === currentQ.tr) b.classList.add("ok");
+        });
+      }
+      setTimeout(nextQuiz, 950);
+    }
+
+    function startMatch() {
+      selEn = null; selTr = null; matchedCount = 0;
+      matchPairs = shuffle(WORDS).slice(0, 6);
+      const left = shuffle(matchPairs);
+      const right = shuffle(matchPairs);
+      document.getElementById("stage").innerHTML = `
+        <div class="quiz-sub">Soldan İngilizce, sağdan Türkçe eşini seçin (6 çift)</div>
+        <div class="match-grid">
+          <div class="col">${left.map(w => `<button class="m-card" data-en="${w.en}" onclick="pickEn(this)">${w.en}</button>`).join("")}</div>
+          <div class="col">${right.map(w => `<button class="m-card" data-tr="${w.tr}" onclick="pickTr(this)">${w.tr}</button>`).join("")}</div>
+        </div>
+        <div class="nav-row" style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="startMatch()">Yeni 6 Kelime Getir</button>
+        </div>
+      `;
+    }
+
+    function pickEn(btn) {
+      if (btn.classList.contains("done")) return;
+      document.querySelectorAll("[data-en]").forEach(b => b.classList.remove("sel"));
+      btn.classList.add("sel");
+      selEn = btn;
+      checkMatch();
+    }
+
+    function pickTr(btn) {
+      if (btn.classList.contains("done")) return;
+      document.querySelectorAll("[data-tr]").forEach(b => b.classList.remove("sel"));
+      btn.classList.add("sel");
+      selTr = btn;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (!selEn || !selTr) return;
+      const en = selEn.dataset.en;
+      const tr = selTr.dataset.tr;
+      const ok = matchPairs.some(p => p.en === en && p.tr === tr);
+      const a = selEn, b = selTr;
+      selEn = null; selTr = null;
+      a.classList.remove("sel"); b.classList.remove("sel");
+      addScore(ok);
+      if (ok) {
+        a.classList.add("done"); b.classList.add("done");
+        matchedCount++;
+        if (matchedCount === matchPairs.length) setTimeout(startMatch, 900);
+      } else {
+        a.classList.add("err"); b.classList.add("err");
+        setTimeout(() => { a.classList.remove("err"); b.classList.remove("err"); }, 450);
+      }
+    }
+
+    function renderFlash() {
+      const w = WORDS[flashIdx];
+      document.getElementById("stage").innerHTML = `
+        <div class="quiz-sub">Kart ${flashIdx + 1} / ${WORDS.length} (Çevirmek için karta tıklayın)</div>
+        <div class="flash-box" onclick="flashFlipped=!flashFlipped; renderFlash()">
+          <div>
+            <div class="main">${flashFlipped ? w.tr : w.en}</div>
+            <div class="hint">${flashFlipped ? "Türkçe Anlamı" : "İngilizce Kelime"}</div>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn" onclick="flashIdx=(flashIdx-1+WORDS.length)%WORDS.length; flashFlipped=false; renderFlash()">◀ Önceki</button>
+          <button class="btn btn-primary" onclick="flashIdx=(flashIdx+1)%WORDS.length; flashFlipped=false; renderFlash()">Sonraki ▶</button>
+        </div>
+      `;
+    }
+
+    function render() {
+      if (mode === "quiz") nextQuiz();
+      else if (mode === "match") startMatch();
+      else renderFlash();
+    }
+
+    render();
+  </script>
+</body>
+</html>
