@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Sınıf İngilizce · Theme 3 Sayfa 57</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #facc15;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.55;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .badge {
+      display: inline-block; background: var(--primary-dark); color: #fff; font-size: 12px;
+      font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(20px, 2.5vw, 27px); font-weight: 800; color: #fff; }
+    .sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; font-weight: 700; padding: 10px 18px; border-radius: 12px; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary-dark); border-color: var(--primary); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    }
+    .card-full { grid-column: 1 / -1; }
+    .sec-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .sec-tag {
+      background: var(--primary); color: #0f172a; font-weight: 800; font-size: 13px;
+      padding: 4px 10px; border-radius: 8px; flex-shrink: 0;
+    }
+    .sec-title { font-size: 16px; font-weight: 700; color: #e2e8f0; }
+
+    .q-block {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 15px; margin-bottom: 10px; cursor: pointer;
+    }
+    .q-block:last-child { margin-bottom: 0; }
+    .q-text { font-weight: 600; font-size: 15px; }
+    .ans-box {
+      display: none; margin-top: 8px; padding: 8px 12px; border-radius: 8px;
+      background: var(--green-bg); border: 1px solid var(--green); color: #86efac; font-weight: 600;
+    }
+    .ans-box.show { display: block; }
+
+    .mc-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+    .mc-opt {
+      text-align: left; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 8px; font-size: 14.5px; cursor: pointer;
+    }
+    .mc-opt.correct { background: var(--green-bg); border-color: var(--green); color: #86efac; font-weight: 700; }
+    .mc-opt.wrong { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+
+    .passage {
+      background: #132033; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px; font-size: 15.5px; line-height: 1.7; color: #e2e8f0;
+    }
+    .passage strong, .sent-list strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .sent-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .sent-list li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; font-size: 15px; }
+
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .wb-chip {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    }
+    table.clean {
+      width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+    }
+    table.clean th, table.clean td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.clean th { background: #173b50; color: #fff; width: 32%; font-size: 14.5px; }
+    table.clean td { background: var(--surface-2); font-size: 15px; cursor: pointer; }
+    .hint { color: var(--muted); font-style: italic; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <span class="badge">10. Sınıf İngilizce · Theme 3</span>
+        <h1>Sayfa 57 · Personal Life &amp; Well-Being</h1>
+        <p class="sub">Listening/Watching (e, f, g) &amp; Pronunciation (a, b, c, d, e)</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="toggleAll()">Tüm Cevapları Göster / Gizle</button>
+        <button class="btn" onclick="resetAll()">Sıfırla</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- e (6-7) -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <span class="sec-tag">e (6–7)</span>
+          <div class="sec-title">Read the questions carefully about <em>Digital Story 3</em> and circle the correct option.</div>
+        </div>
+        <div class="q-block">
+          <div class="q-text">6. What does Ms Jones emphasise?</div>
+          <div class="mc-opts" data-ans="0">
+            <button class="mc-opt" onclick="pickMC(this, 0)">A) Take care of his health</button>
+            <button class="mc-opt" onclick="pickMC(this, 1)">B) Ignore the illness</button>
+            <button class="mc-opt" onclick="pickMC(this, 2)">C) Practise all day</button>
+            <button class="mc-opt" onclick="pickMC(this, 3)">D) Call the teacher</button>
+          </div>
+        </div>
+        <div class="q-block">
+          <div class="q-text">7. What is Asya's speech about?</div>
+          <div class="mc-opts" data-ans="2">
+            <button class="mc-opt" onclick="pickMC(this, 0)">A) Spending more time online</button>
+            <button class="mc-opt" onclick="pickMC(this, 1)">B) Fashion trends</button>
+            <button class="mc-opt" onclick="pickMC(this, 2)">C) Digital detox and sustainability</button>
+            <button class="mc-opt" onclick="pickMC(this, 3)">D) Winning competitions</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- f & g -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <span class="sec-tag">f &amp; g</span>
+          <div class="sec-title">Work in pairs. Ask and answer the questions. (Cevap için tıklayın)</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">1. What should Harry do when he has a fever?</div>
+          <div class="ans-box">He should stay in bed and rest.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">2. How does Harry feel compared to yesterday?</div>
+          <div class="ans-box">He feels worse than yesterday.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">3. When are they meeting at school?</div>
+          <div class="ans-box">They are meeting at school at five.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">4. What will Harry wear at the concert?</div>
+          <div class="ans-box">He will wear a plain black suit.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">5. How is this year's design different from last year's?</div>
+          <div class="ans-box">This year's design is brighter than last year's.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">6. What will they have shown by the end of the night?</div>
+          <div class="ans-box">They will have shown their courageous spirit.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">g) Tell each other what you usually do to recover when you are ill.</div>
+          <div class="ans-box">I usually drink plenty of fluids and get plenty of rest to recover when I am ill.</div>
+        </div>
+      </section>
+
+      <!-- Pronunciation a -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Pronunciation · a</span>
+          <div class="sec-title">Read the passage aloud (bold letters)</div>
+        </div>
+        <div class="passage">
+          Next weekend, my friend and I are going to the <strong>gym</strong> together to stay fit and h<strong>ea</strong>lthy. We are planning to get enou<strong>gh</strong> sleep and get rid of our stress after long school days. After a busy day, we usually take a moment to relax and talk about our goals for the <strong>f</strong>uture. I f<strong>ee</strong>l excited because these new habits are helping us f<strong>ee</strong>l happier and stronger. I will keep this g<strong>oo</strong>d daily routine because I know it will chan<strong>g</strong>e our life for the better.
+        </div>
+      </section>
+
+      <!-- Pronunciation b -->
+      <section class="card">
+        <div class="sec-head">
+          <span class="sec-tag">Pronunciation · b</span>
+          <div class="sec-title">Read the sentences aloud (bold letters)</div>
+        </div>
+        <ul class="sent-list">
+          <li>1. Having a h<strong>ea</strong>lthy lifestyle f<strong>ee</strong>ls gr<strong>ea</strong>t and helps you stay positive.</li>
+          <li>2. My friend and I <strong>a</strong>re going to develop a new habit of going for morning walks.</li>
+          <li>3. I <strong>g</strong>et up early, feel ener<strong>g</strong>etic, and <strong>f</strong>ocus on having a <strong>g</strong>ood day.</li>
+          <li>4. I will chan<strong>g</strong>e my daily routine to include h<strong>ea</strong>lthier food and get enou<strong>gh</strong> sleep.</li>
+        </ul>
+      </section>
+
+      <!-- Pronunciation c, d, e -->
+      <section class="card card-full">
+        <div class="sec-head">
+          <span class="sec-tag">Pronunciation · c, d, e</span>
+          <div class="sec-title">Put the words in the correct category</div>
+        </div>
+        <div class="word-bank">
+          <span class="wb-chip">banana</span><span class="wb-chip">forehead</span><span class="wb-chip">hat</span><span class="wb-chip">malaria</span>
+          <span class="wb-chip">bed</span><span class="wb-chip">girl</span><span class="wb-chip">jacket</span><span class="wb-chip">neck</span>
+          <span class="wb-chip">flu</span><span class="wb-chip">gloves</span><span class="wb-chip">judge</span><span class="wb-chip">pocket</span>
+          <span class="wb-chip">foot</span><span class="wb-chip">hand</span><span class="wb-chip">knee</span><span class="wb-chip">teeth</span>
+        </div>
+        <table class="clean" style="margin-bottom: 14px;">
+          <tr><th>breathe</th><td onclick="toggleCell(this, 'teeth, knee')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>chest</th><td onclick="toggleCell(this, 'neck, bed')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>problem</th><td onclick="toggleCell(this, 'banana, malaria')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>finger</th><td onclick="toggleCell(this, 'flu, foot')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>go</th><td onclick="toggleCell(this, 'gloves, girl')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>hair</th><td onclick="toggleCell(this, 'hat, hand')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>job</th><td onclick="toggleCell(this, 'jacket, judge')"><span class="hint">Tıklayın...</span></td></tr>
+          <tr><th>chickenpox</th><td onclick="toggleCell(this, 'forehead, pocket')"><span class="hint">Tıklayın...</span></td></tr>
+        </table>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">d) Make sentences using words from Exercise c (Örnek)</div>
+          <div class="ans-box">We should make sentences using the new vocabulary words to improve our speaking skills.</div>
+        </div>
+        <div class="q-block" onclick="toggleAns(this)">
+          <div class="q-text">e) Assess each other's pronunciation using Rubric 2 (Örnek)</div>
+          <div class="ans-box">We can use the rubric to give constructive feedback on each other's pronunciation accuracy and clarity.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let allShown = false;
+    function toggleAns(el) {
+      const box = el.querySelector(".ans-box");
+      if (box) box.classList.toggle("show");
+    }
+    function pickMC(btn, idx) {
+      const wrap = btn.parentElement;
+      const ans = Number(wrap.dataset.ans);
+      wrap.querySelectorAll(".mc-opt").forEach(b => b.classList.remove("correct", "wrong"));
+      btn.classList.add(idx === ans ? "correct" : "wrong");
+    }
+    function toggleCell(td, text) {
+      if (td.dataset.open === "1") {
+        td.innerHTML = `<span class="hint">Tıklayın...</span>`;
+        td.dataset.open = "0";
+      } else {
+        td.innerHTML = `<strong style="color:#86efac">${text}</strong>`;
+        td.dataset.open = "1";
+      }
+    }
+    function toggleAll() {
+      allShown = !allShown;
+      document.querySelectorAll(".ans-box").forEach(b => b.classList.toggle("show", allShown));
+      document.querySelectorAll(".mc-opts").forEach(wrap => {
+        const ans = Number(wrap.dataset.ans);
+        wrap.querySelectorAll(".mc-opt").forEach((b, i) => {
+          b.classList.remove("correct", "wrong");
+          if (allShown && i === ans) b.classList.add("correct");
+        });
+      });
+      document.querySelectorAll("table.clean td").forEach(td => {
+        const onclick = td.getAttribute("onclick") || "";
+        const m = onclick.match(/toggleCell\(this,\s*'([^']+)'\)/);
+        if (m) {
+          if (allShown) {
+            td.innerHTML = `<strong style="color:#86efac">${m[1]}</strong>`;
+            td.dataset.open = "1";
+          } else {
+            td.innerHTML = `<span class="hint">Tıklayın...</span>`;
+            td.dataset.open = "0";
+          }
+        }
+      });
+    }
+    function resetAll() {
+      allShown = true;
+      toggleAll();
+    }
+  </script>
+</body>
+</html>
